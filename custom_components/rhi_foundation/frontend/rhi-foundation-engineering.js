@@ -1063,9 +1063,10 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     const sub=this._t(this._tab==="overview"?"overviewSub":this._tab+"Sub");
     // Every standalone engineering perspective has local, shipped Hero artwork.
     const supplied=this._config?.hero_images?.[this._tab];
-    const image=typeof supplied==="string"&&supplied.trim()?supplied:
-      "/rhi_foundation/frontend/hero/"+this._tab+".svg";
-    const imageFocal=this._config?.hero_focal?.[this._tab]||null;
+    const customImage=typeof supplied==="string"&&supplied.trim();
+    const image=customImage?supplied:
+      "/rhi_foundation/frontend/hero/"+this._tab+".webp";
+    const imageFocal=this._config?.hero_focal?.[this._tab]||(customImage?null:{x:78,y:52});
     const hero=rhiUxPageHero({eyebrow:this._t("eyebrow"),title,
       description:sub,image,imageAlt:"",imageFocal});
     let page="";

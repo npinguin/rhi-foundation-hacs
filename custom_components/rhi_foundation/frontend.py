@@ -40,7 +40,7 @@ async def async_register_frontend(hass) -> None:
         )
         hero_payloads = {
             scene: await hass.async_add_executor_job(
-                (Path(__file__).parent / "frontend" / "hero" / f"{scene}.svg").read_bytes
+                (Path(__file__).parent / "frontend" / "hero" / f"{scene}.webp").read_bytes
             ) for scene in HERO_SCENES
         }
     except OSError as exc:
@@ -69,7 +69,8 @@ async def async_register_frontend(hass) -> None:
 
 
     class FoundationEngineeringHeroView(HomeAssistantView):
-        url = ROOT_URL + "/hero/{scene}.svg"
+        url = ROOT_URL + "/hero/{scene}.webp"
+        extra_urls = [ROOT_URL + "/hero/{scene}.svg"]
         name = "rhi_foundation:engineering_hero"
         requires_auth = False
 
@@ -80,8 +81,13 @@ async def async_register_frontend(hass) -> None:
             ).lower() == "loaded"
             if not loaded or not enabled(entries[0]) or scene not in hero_payloads:
                 return web.Response(status=404, headers={"Cache-Control": "no-store"})
+            # Preserve previously configured local Hero URLs without retaining obsolete artwork.
+            if request.path.endswith(".svg"):
+                return web.Response(status=302, headers={
+                    "Location": ROOT_URL + f"/hero/{scene}.webp", "Cache-Control": "no-store",
+                })
             return web.Response(
-                body=hero_payloads[scene], content_type="image/svg+xml",
+                body=hero_payloads[scene], content_type="image/webp",
                 headers={
                     "Cache-Control": "no-store",
                     "X-Content-Type-Options": "nosniff",
