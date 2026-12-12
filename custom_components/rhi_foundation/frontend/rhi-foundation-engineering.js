@@ -478,7 +478,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     this._loaded=false; this._config={};
     this._scanConfirm=false; this._scanning=false;
     this._selectedDomain="";this._selectedConcept="";this._selectedIntegration="";
-    this._moduleData=null;this._moduleLoading=false;this._pending=new Map();this._confirmAll=false;
+    this._moduleData=null;this._moduleLoading=false;this._moduleRequest=0;this._moduleValues=null;this._moduleError=false;this._pending=new Map();this._confirmAll=false;
     this._saving=false;this._notice="";this._editRevision=null;this._expandedConcept="";this._pendingModuleSwitch="";this._review=false;this._savedConfirmed=false;
   }
   static getStubConfig(){return {type:"custom:rhi-foundation-engineering"};}
@@ -509,17 +509,25 @@ class RhiFoundationEngineeringCard extends HTMLElement {
   }
   async _fetchModule(values=false){
     const module=this._module();
-    if(!module||!this._hass?.callWS||this._moduleLoading)return;
-    this._moduleLoading=true;
+    if(!module||!this._hass?.callWS||this._saving)return;
+    const request=++this._moduleRequest;
+    if(this._moduleError)this._notice="";
+    this._moduleLoading=true;this._moduleError=false;this._moduleData=null;this._moduleValues=null;
+    this._draw();
     try{
       const result=await this._hass.callWS({
         type:"rhi_foundation/engineering",module_export:module.domain_id,module_values:values,module_choices:!values
       });
       if(result?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1"||
         result.module_id!==module.domain_id)throw Error("Invalid module evidence");
-      if(this._module()?.domain_id===result.module_id)this._moduleData=result;
-    }catch(e){this._notice=String(e?.message||e);this._moduleData=null;}
-    finally{this._moduleLoading=false;this._draw();}
+      if(request===this._moduleRequest&&this._module()?.domain_id===result.module_id){
+        this._moduleData=result;this._moduleValues=values;
+      }
+    }catch(e){
+      if(request===this._moduleRequest){this._notice=String(e?.message||e);this._moduleError=true;}
+    }finally{
+      if(request===this._moduleRequest){this._moduleLoading=false;this._draw();}
+    }
   }
   _download(name,data){
     const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -570,21 +578,13 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     }catch(e){this._notice=String(e?.message||e);this._draw();}
   }
   _stage(change){
+    if(this._saving)return;
     if(!this._pending.size)this._editRevision=this._data?.configuration_revision;
     const key=[change.concept_id,change.source_kind,
       change.source_kind==="entity"?change.surface_id+"."+change.field_id:change.source_id].join("|");
     this._pending.set(key,change);
-    const wasReview=this._review;
-    this._review=false;this._notice="";
-    if(wasReview){this._draw();return;}
-    const node=this.shadowRoot?.querySelector("[data-fx-pending-count]");
-    if(node)node.textContent=String(this._pending.size);
-    for(const action of ["review-module","cancel-module"]){
-      const button=this.shadowRoot?.querySelector('[data-fx-action="'+action+'"]');
-      if(button)button.disabled=false;
-    }
-    const save=this.shadowRoot?.querySelector('[data-fx-action="save-module"]');
-    if(save)save.disabled=true;
+    this._review=false;this._confirmAll=false;this._notice="";
+    this._draw();
   }
   _readbackMatches(changes,data){
     if(!data||!Array.isArray(data.concepts))return false;
@@ -623,7 +623,9 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     }
     const changes=[...this._pending.values()];
     const originalRevision=this._editRevision;
-    this._saving=true;this._notice="";this._draw();
+    this._saving=true;this._notice="";
+    ++this._moduleRequest;this._moduleLoading=false;
+    this._draw();
     try{
       const response=await this._hass.callWS({type:"rhi_foundation/engineering",save_module:{
         module_id:module.domain_id,expected_revision:originalRevision,
@@ -631,7 +633,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       }});
       if(!response?.saved){
         if(response?.configuration_revision!==originalRevision)throw Error("stale_configuration_revision");
-        this._pending.clear();this._editRevision=null;this._review=false;
+        this._pending.clear();this._editRevision=null;this._review=false;this._confirmAll=false;
         this._notice=this._t("noChange");return;
       }
       const [view,evidence]=await Promise.all([
@@ -643,7 +645,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       if(view?.configuration_revision!==response.configuration_revision||
         evidence?.module_id!==module.domain_id||!this._readbackMatches(changes,evidence))
         throw Error("no_authoritative_readback");
-      this._data=view;this._moduleData=evidence;this._loaded=true;
+      this._data=view;this._moduleData=evidence;this._moduleValues=false;this._moduleError=false;this._loaded=true;
       this._pending.clear();this._editRevision=null;this._confirmAll=false;
       this._review=false;this._pendingModuleSwitch="";
       this._notice=this._t("saveReadback");
@@ -820,7 +822,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     const active=this._module(),data=this._moduleData;
     if(!active)return rhiUxState({state:"unavailable",title:this._t("noModules")});
     if(!data||data.module_id!==active.domain_id)
-      return rhiUxState({state:"loading",title:this._t("refresh")});
+      return rhiUxState({state:this._moduleError?"unavailable":"loading",title:this._t("refresh")});
     const native=data.native_choices||{},partial=this._isModulePartial(data);
     const concepts=data.concepts||[];
     if(!this._selectedConcept&&concepts.length)this._selectedConcept=concepts[0].concept_id;
@@ -1010,11 +1012,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     return `<article class="fx-card">
       <div class="fx-context"><h3>${this._esc(this._t("configurationTitle"))}</h3>
         <div class="fx-toolbar">${this._modulePicker()}</div></div>
-      ${this._pendingModuleSwitch?`<div class="fx-note"><p>${this._esc(this._t("switchWarning"))}</p>
-        <div class="fx-toolbar">${this._button(this._t("stay"),"stay-module")}
-          ${this._button(this._t("discard"),"discard-and-switch")}
-          ${this._button(this._t("save"),"save-module",true)}</div></div>`:""}
-      ${this._moduleTree(false)}
+       ${this._moduleTree(false)}
       <div class="fx-footer">
         <span class="fx-muted"><span data-fx-pending-count>${this._esc(pending)}</span>
           · ${this._esc(pending?this._t("pendingChanges"):this._t("savedChoices"))}</span>
@@ -1085,29 +1083,37 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         · ${this._esc(this._t("technicalInterface"))}</span>
         ${this._button(this._t("refresh"),"refresh")}</div>
       ${this._notice?`<div role="status" class="fx-note">${this._esc(this._notice)}</div>`:""}
+      ${this._pendingModuleSwitch?`<div class="fx-note"><p>${this._esc(this._t("switchWarning"))}</p>
+        <div class="fx-toolbar">${this._button(this._t("stay"),"stay-module")}
+          ${this._button(this._t("discard"),"discard-and-switch")}
+          ${this._button(this._t("reviewChanges"),"review-switch",true)}</div></div>`:""}
       ${page}</main></div>`;
     this.shadowRoot.querySelectorAll("[data-rhi-item]").forEach(el=>el.addEventListener("click",()=>{
       const next=el.getAttribute("data-rhi-item");
-      if(!FX_TABS.includes(next)||next===this._tab)return;
-      this._tab=next;this._draw();
-      if(next!=="overview"&&(!this._moduleData||this._moduleData.module_id!==this._module()?.domain_id))
-        this._fetchModule(next==="diagnostics");
+      if(this._saving||!FX_TABS.includes(next)||next===this._tab)return;
+      this._tab=next;
+      if(next!=="overview"&&(!this._moduleData||this._moduleData.module_id!==this._module()?.domain_id||
+        this._moduleValues!==(next==="diagnostics")))this._fetchModule(next==="diagnostics");
+      else this._draw();
     }));
     const activate=(domain,concept,tab)=>{
+      if(this._saving)return;
       const target=domain||this._module()?.domain_id||"";
       if(target!==this._module()?.domain_id&&this._pending.size){
         this._pendingModuleSwitch={module:target,concept,tab};this._draw();return;
       }
       if(target!==this._module()?.domain_id){
         this._selectedDomain=target;this._selectedConcept=concept||"";
-        this._moduleData=null;
+        this._moduleData=null;this._moduleValues=null;this._moduleError=false;
       }else if(concept)this._selectedConcept=concept;
-      this._tab=tab;this._pendingModuleSwitch="";this._draw();
-      if(tab!=="overview"&&(!this._moduleData||this._moduleData.module_id!==target))
-        this._fetchModule(tab==="diagnostics");
+      this._tab=tab;this._pendingModuleSwitch="";
+      if(tab!=="overview"&&(!this._moduleData||this._moduleData.module_id!==target||
+        this._moduleValues!==(tab==="diagnostics")))this._fetchModule(tab==="diagnostics");
+      else this._draw();
     };
     this.shadowRoot.querySelectorAll("[data-fx-action]").forEach(el=>el.addEventListener("click",()=>{
       const action=el.getAttribute("data-fx-action");
+      if(this._saving)return;
       if(action==="refresh"){
         // Preserve pending intent and its original revision. A newer revision
         // must reject stale Save instead of silently overwriting another editor.
@@ -1116,6 +1122,10 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         activate(el.getAttribute("data-fx-module"),
           el.getAttribute("data-fx-concept-target"),
           action==="go-config"?"configuration":"diagnostics");
+      }else if(action==="review-switch"){
+        this._tab="configuration";this._review=true;
+        if(!this._moduleData||this._moduleValues!==false)this._fetchModule(false);
+        else this._draw();
       }else if(action==="review-module"){this._review=true;this._draw();}
       else if(action==="save-module")this._saveModule();
       else if(action==="cancel-module"){
@@ -1208,10 +1218,10 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       const source_id=event.target.value||previous?.source_id||old;
       if(source_id)this._stage({concept_id,source_kind:"entity",source_id,surface_id,field_id,
         selected:Boolean(event.target.value)});
-      else {this._pending.delete(key);this._draw();}
+      else if(!this._saving){this._pending.delete(key);this._review=false;this._confirmAll=false;this._draw();}
     }));
     this.shadowRoot.querySelector("[data-fx-confirm-all]")?.addEventListener("change",
-      event=>{this._confirmAll=event.target.checked;});
+      event=>{if(!this._saving)this._confirmAll=event.target.checked;});
   }
 
 }
