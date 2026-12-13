@@ -295,6 +295,7 @@ function rhiUxVisualSelect({ label = "", value = "", options = [], placeholder =
   const current=String(value ?? ""); const first=placeholder ? `<option value="" ${current ? "" : "selected"} disabled>${rhiUxEscape(placeholder)}</option>` : ""; const rows=options.map(row=>typeof row==="object" ? row : {value:row,label:row}).map(row=>`<option value="${rhiUxEscape(row.value)}" ${String(row.value)===current ? "selected" : ""}>${rhiUxEscape(row.label ?? row.value)}</option>`).join(""); return `<label><span>${rhiUxEscape(label)}</span><select ${rhiUxEscape(attribute)}="1" ${disabled ? "disabled" : ""}>${first}${rows}</select></label>`;
 }
 
+const FX_MODULE_VERSION="1.8.69";
 /* Robotix Foundation engineering card.
  * Presentation only: no discovery, configuration writes or device commands.
  * Canonical RHI UX Core supplies the shell, Hero and shared visual grammar.
@@ -404,6 +405,12 @@ Object.assign(FX_WORDS.nl,{registries:"Registraties",uxRegistry:"Foundation UX",
 Object.assign(FX_WORDS.en,{registries:"Registrations",uxRegistry:"Foundation UX",visualRegistry:"Visual Asset Registry",dbsRegistry:"Domain Build Specifications",frameworkRegistry:"Framework providers",registrationUnknown:"Browser registration not verified",enabledSetting:"UX option enabled",goConfig:"Open Module Config"});
 Object.assign(FX_WORDS.fr,{registries:"Registres",uxRegistry:"Foundation UX",visualRegistry:"Registre des ressources visuelles",dbsRegistry:"Domain Build Specifications",frameworkRegistry:"Fournisseurs de frameworks",registrationUnknown:"Enregistrement navigateur non vérifié",enabledSetting:"Option UX activée",goConfig:"Ouvrir Config module"});
 
+Object.assign(FX_WORDS.en,{choiceSearch:"Search sources",choiceReadFailed:"Could not load choices; retry search",outsidePage:"Selected outside this page",selectionNeedsCheck:"Staged selection; verify at Save"});
+Object.assign(FX_WORDS.nl,{choiceSearch:"Bronnen zoeken",choiceReadFailed:"Bronkeuzes niet geladen; zoek opnieuw",outsidePage:"Geselecteerd buiten deze pagina",selectionNeedsCheck:"Voorlopige selectie; controle bij opslaan"});
+Object.assign(FX_WORDS.fr,{choiceSearch:"Rechercher les sources",choiceReadFailed:"Choix non chargés ; relancer la recherche",outsidePage:"Sélection hors de cette page",selectionNeedsCheck:"Sélection provisoire ; vérifier à l’enregistrement"});
+Object.assign(FX_WORDS.en,{surfaceMissing:"Saved surface · descriptor no longer published",surfaceChanged:"Saved surface · descriptor changed; review in native Options",surfaceSaved:"Saved configuration instance",keepSurface:"Keep saved instance",removeSurface:"Remove entire saved instance"});
+Object.assign(FX_WORDS.nl,{surfaceMissing:"Bewaarde configuratie · descriptor niet meer gepubliceerd",surfaceChanged:"Bewaarde configuratie · descriptor gewijzigd; controleer in native Opties",surfaceSaved:"Bewaarde configuratie-instantie",keepSurface:"Bewaarde instantie behouden",removeSurface:"Volledige bewaarde instantie verwijderen"});
+Object.assign(FX_WORDS.fr,{surfaceMissing:"Configuration enregistrée · descripteur non publié",surfaceChanged:"Configuration enregistrée · descripteur modifié ; vérifier dans les options natives",surfaceSaved:"Instance de configuration enregistrée",keepSurface:"Conserver l’instance enregistrée",removeSurface:"Supprimer toute l’instance enregistrée"});
 Object.assign(FX_WORDS.nl,{"overview":"Overzicht","configuration":"Moduleconfiguratie","diagnostics":"Modulediagnostiek","configuredCount":"bronkeuzes bewaard","savedChoices":"bronkeuzes bewaard","notVerified":"Nog niet technisch beoordeeld","notReady":"Nog niet als werkend bevestigd","attentionTitle":"Aandacht en acties","configAction":"Configureren","diagnoseAction":"Onderzoeken","showDetails":"Technische details","discoveryAction":"Inventaris vastleggen","discoveryUnknown":"De technische inventaris is niet vastgelegd. Bestaande apparaten kunnen wel selecteerbaar zijn.","scopeAll":"Alle passende apparaten (extra bevestiging)","scopeSpecific":"Specifieke apparaten","moduleContext":"Module","sourceTable":"Bron / apparaat / entiteit","selectionState":"Gekozen","noCandidates":"Geen geschikte apparaten in de huidige registratie","emptyEvidence":"Brongegevens nog niet beoordeeld","notFoundSource":"Bewaarde bron is momenteel niet beschikbaar","pendingChanges":"Wijzigingen nog niet opgeslagen","reviewChanges":"Wijzigingen controleren","discard":"Wijzigingen verwerpen","stay":"Blijven","switchWarning":"Je hebt niet-opgeslagen wijzigingen. Bewaar ze of verwerp ze voordat je een andere module opent.","saveReadback":"Technische bronselectie opgeslagen en opnieuw uitgelezen; fysieke werking niet bevestigd.","notSaved":"Opslagstatus niet bevestigd. Controleer de actuele keuze voordat je opnieuw opslaat.","noChange":"Geen configuratiewijziging nodig","selectedItems":"apparaten geselecteerd","directSource":"Directe entiteit","requiredOptional":"Gepubliceerde meetpunten","missingSelection":"Geen bron gekozen","nativeFallback":"Geavanceerde configuratie in Home Assistant","exportPartial":"Technisch bewijs exporteren (mogelijk onvolledig)","exportComplete":"Technisch bewijs exporteren","partialInfo":"Deze export is onvolledig en niet klaar als gevalideerde moduleconfiguratie.","traceClear":"Geen fouten in de Foundation-handoff; andere bewijsleemten blijven afzonderlijk zichtbaar.","statusSelected":"Keuze bewaard, niet geverifieerd","fieldIssue":"Meting niet beoordeeld","detailsStatus":"Brongegevens / diagnostische details","sourceUnavailable":"Geselecteerde bron niet gevonden bij huidige scan","expandConcept":"Toon bronkeuzes","oneCard":"Selecteer binnen deze kaart, controleer het verschil en sla één keer op.","summaryNoScan":"Inventaris niet vastgelegd","summaryPartial":"Inventaris gedeeltelijk","summaryComplete":"Technische inventaris vastgelegd"});
 Object.assign(FX_WORDS.en,{"overview":"Overview","configuration":"Module Config","diagnostics":"Module Diagnostics","configuredCount":"source selections saved","savedChoices":"saved technical selections","notVerified":"Technical evidence not assessed","notReady":"Not confirmed working","attentionTitle":"Attention and actions","configAction":"Configure","diagnoseAction":"Investigate","showDetails":"Technical details","discoveryAction":"Capture inventory","discoveryUnknown":"The technical inventory has not been captured. Existing native devices may still be selectable.","scopeAll":"All matching devices (confirmation)","scopeSpecific":"Specific devices","moduleContext":"Module","sourceTable":"Source / device / entity","selectionState":"Selected","noCandidates":"No eligible devices in current registration","emptyEvidence":"Source evidence not assessed","notFoundSource":"Saved source currently unavailable","pendingChanges":"Unsaved changes","reviewChanges":"Review changes","discard":"Discard changes","stay":"Stay","switchWarning":"You have unsaved changes. Save or discard before changing module.","saveReadback":"Technical source selection saved and read back; physical operation not verified.","notSaved":"Save status not confirmed. Check the current selection before retrying.","noChange":"No configuration change required","selectedItems":"devices selected","directSource":"Direct entity","requiredOptional":"Published measurement inputs","missingSelection":"No source selected","nativeFallback":"Advanced configuration in Home Assistant","exportPartial":"Export technical evidence (may be incomplete)","exportComplete":"Export technical evidence","partialInfo":"This export is incomplete and is not a validated module configuration.","traceClear":"No Foundation handoff errors; other evidence gaps remain visible.","statusSelected":"Selection saved, not verified","fieldIssue":"Measurement not assessed","detailsStatus":"Source evidence / technical details","sourceUnavailable":"Selected source not found in current inventory","expandConcept":"Show source selections","oneCard":"Select inside this card, review the change, then save once.","summaryNoScan":"Inventory not captured","summaryPartial":"Inventory partial","summaryComplete":"Technical inventory captured"});
 Object.assign(FX_WORDS.fr,{"overview":"Vue d’ensemble","configuration":"Configuration module","diagnostics":"Diagnostic module","configuredCount":"sélections de sources enregistrées","savedChoices":"choix techniques enregistrés","notVerified":"Preuve technique non évaluée","notReady":"Fonctionnement non confirmé","attentionTitle":"Attention et actions","configAction":"Configurer","diagnoseAction":"Examiner","showDetails":"Détails techniques","discoveryAction":"Capturer l’inventaire","discoveryUnknown":"L’inventaire technique n’a pas été capturé. Les appareils natifs peuvent être sélectionnables.","scopeAll":"Tous les appareils compatibles (confirmation)","scopeSpecific":"Appareils spécifiques","moduleContext":"Module","sourceTable":"Source / appareil / entité","selectionState":"Sélection","noCandidates":"Aucun appareil éligible","emptyEvidence":"Preuve non évaluée","notFoundSource":"Source enregistrée indisponible","pendingChanges":"Modifications non enregistrées","reviewChanges":"Examiner les modifications","discard":"Abandonner","stay":"Rester","switchWarning":"Modifications non enregistrées. Enregistrer ou abandonner avant de changer de module.","saveReadback":"Choix technique enregistré et relu ; fonctionnement physique non vérifié.","notSaved":"État de sauvegarde non confirmé. Vérifiez la sélection actuelle avant de réessayer.","noChange":"Aucun changement nécessaire","selectedItems":"appareils sélectionnés","directSource":"Entité directe","requiredOptional":"Mesures publiées","missingSelection":"Aucune source sélectionnée","nativeFallback":"Configuration avancée dans Home Assistant","exportPartial":"Exporter les preuves techniques (incomplet possible)","exportComplete":"Exporter les preuves techniques","partialInfo":"Cet export est incomplet et n’est pas une configuration validée.","traceClear":"Aucune erreur de transmission Foundation ; les autres lacunes restent visibles.","statusSelected":"Choix enregistré, non vérifié","fieldIssue":"Mesure non évaluée","detailsStatus":"Preuves / détails techniques","sourceUnavailable":"Source absente de l’inventaire","expandConcept":"Afficher les sources","oneCard":"Sélectionner dans cette carte, vérifier puis enregistrer.","summaryNoScan":"Inventaire non capturé","summaryPartial":"Inventaire partiel","summaryComplete":"Inventaire technique capturé"});
@@ -417,6 +424,24 @@ Object.assign(FX_WORDS.fr,{candidateBindings:"associations de candidats",candida
 Object.assign(FX_WORDS.nl,{"candidateInvalid":"ongeldige registry-koppelingen","candidateTruncated":"Kandidaatbewijs is afgekapt; dit overzicht is niet volledig","noDeviceScope":"Geen apart HA-apparaat: kies expliciet All en bevestig de integratiescope","nativeDisabled":"Native entiteit uitgeschakeld; controleer de HA-registratie","nativeMissing":"Geselecteerde entiteit ontbreekt in de actuele HA-registratie","nativeConflict":"Registry-identiteit verschilt; controleer de oorspronkelijke bron","nativeIdentityIncomplete":"Technische identiteit onvolledig","requiredInputMissing":"Vereist technisch meetpunt ontbreekt","candidateMissingIssue":"Gepubliceerde kandidaatkoppeling ontbreekt","cardinalityIssue":"Meerdere of onvoldoende technische kandidaten; controleer de selectie","captureMismatch":"Bewaarde bron niet bevestigd in de inventaris","providerIssue":"Technische provider niet beschikbaar","evidenceTimes":"Inventaris is een eerdere opname; huidige configuratie en native status zijn nog niet gecorreleerd","handoffRevisionIssue":"Bewaarde configuratie en huidige handoff hebben verschillende revisies"});
 Object.assign(FX_WORDS.en,{"candidateInvalid":"invalid registry bindings","candidateTruncated":"Candidate evidence is truncated; this view is incomplete","noDeviceScope":"No separate HA device: explicitly select All and confirm integration scope","nativeDisabled":"Native entity disabled; check the HA registry","nativeMissing":"Selected entity missing from the current HA registry","nativeConflict":"Registry identity conflict; review the original source","nativeIdentityIncomplete":"Technical identity incomplete","requiredInputMissing":"Required technical input is missing","candidateMissingIssue":"Published candidate binding evidence is missing","cardinalityIssue":"Too many or too few candidates; review exact selection","captureMismatch":"Saved source not confirmed in site inventory","providerIssue":"Technical provider unavailable","evidenceTimes":"Inventory is an earlier capture; current configuration and native status have not been correlated","handoffRevisionIssue":"Saved configuration and current handoff have different revisions"});
 Object.assign(FX_WORDS.fr,{"candidateInvalid":"associations de registre invalides","candidateTruncated":"Preuves de candidats tronquées ; vue incomplète","noDeviceScope":"Aucun appareil HA distinct : choisir explicitement All et confirmer la portée","nativeDisabled":"Entité native désactivée ; vérifier le registre HA","nativeMissing":"Entité sélectionnée absente du registre HA actuel","nativeConflict":"Identité de registre conflictuelle ; vérifier la source","nativeIdentityIncomplete":"Identité technique incomplète","requiredInputMissing":"Entrée technique obligatoire manquante","candidateMissingIssue":"Preuve de liaison candidate manquante","cardinalityIssue":"Nombre de candidats ambigu ; vérifier la sélection","captureMismatch":"Source enregistrée non confirmée dans l'inventaire","providerIssue":"Fournisseur technique indisponible","evidenceTimes":"L'inventaire est une capture antérieure ; configuration et état natif actuels non corrélés","handoffRevisionIssue":"Révisions différentes entre configuration et transmission"});
+Object.assign(FX_WORDS.en,{publishedUnavailable:"Published source currently unavailable",loadingEvidence:"Loading module evidence",readTimeout:"Read took too long. Refresh to try again.",moduleReadFailed:"Module evidence unavailable",sourceNotEligible:"Source not currently eligible"});
+Object.assign(FX_WORDS.nl,{publishedUnavailable:"Gepubliceerde bron momenteel niet beschikbaar",loadingEvidence:"Modulegegevens laden",readTimeout:"Lezen duurt te lang. Vernieuw om opnieuw te proberen.",moduleReadFailed:"Modulegegevens niet beschikbaar",sourceNotEligible:"Bron momenteel niet geschikt"});
+Object.assign(FX_WORDS.fr,{publishedUnavailable:"Source publiée actuellement indisponible",loadingEvidence:"Chargement des preuves du module",readTimeout:"La lecture prend trop de temps. Actualisez pour réessayer.",moduleReadFailed:"Preuves du module indisponibles",sourceNotEligible:"Source actuellement non éligible"});
+Object.assign(FX_WORDS.en,{requiredWithinInstance:"Required for this instance",alternativeWithinInstance:"Alternative input for this instance",optionalField:"Optional input",selectedFieldIncompatible:"Saved source does not match the captured field requirements"});
+Object.assign(FX_WORDS.nl,{requiredWithinInstance:"Vereist binnen deze instantie",alternativeWithinInstance:"Alternatief meetpunt binnen deze instantie",optionalField:"Optioneel meetpunt",selectedFieldIncompatible:"Bewaarde bron voldoet niet aan de vastgelegde veldvereisten"});
+Object.assign(FX_WORDS.fr,{requiredWithinInstance:"Obligatoire pour cette instance",alternativeWithinInstance:"Entrée alternative pour cette instance",optionalField:"Entrée facultative",selectedFieldIncompatible:"La source enregistrée ne correspond pas aux exigences du champ capturé"});
+Object.assign(FX_WORDS.en,{scopedCaptureGap:"Capture incomplete for this module",serviceCatalog:"Service catalog"});
+Object.assign(FX_WORDS.nl,{scopedCaptureGap:"Inventaris onvolledig voor deze module",serviceCatalog:"Servicecatalogus"});
+Object.assign(FX_WORDS.fr,{scopedCaptureGap:"Capture incomplète pour ce module",serviceCatalog:"Catalogue des services"});
+Object.assign(FX_WORDS.en,{candidateCaptured:"Compatible candidates captured",candidateNone:"No compatible candidate captured",candidateUnknown:"Candidate evidence not assessed",candidateNonEntity:"Native entity mapping not published",instanceMinimumMissing:"Saved instance does not satisfy its published minimum",instanceMinimumOK:"Saved minimum satisfied",instanceMinimumUnknown:"Instance minimum requires descriptor review",capturedMinimumOK:"Captured minimum supported",capturedMinimumMissing:"Captured sources do not satisfy the minimum",capturedMinimumUnknown:"Captured minimum not assessed",fieldIdentityIssue:"Saved field identity is incomplete or no longer supported",surfaceHandoffIssue:"Current handoff does not confirm the saved instance",fieldHandoffIssue:"Current handoff does not confirm the exact saved field"});
+Object.assign(FX_WORDS.nl,{candidateCaptured:"Geschikte kandidaten vastgelegd",candidateNone:"Geen geschikte kandidaat vastgelegd",candidateUnknown:"Kandidatenbewijs niet beoordeeld",candidateNonEntity:"Geen native entiteitsmapping gepubliceerd",instanceMinimumMissing:"Bewaarde instantie voldoet niet aan het gepubliceerde minimum",instanceMinimumOK:"Bewaard minimum voldaan",instanceMinimumUnknown:"Minimum vereist controle van de descriptor",capturedMinimumOK:"Vastgelegde bronnen ondersteunen het minimum",capturedMinimumMissing:"Vastgelegde bronnen voldoen niet aan het minimum",capturedMinimumUnknown:"Vastgelegd minimum niet beoordeeld",fieldIdentityIssue:"Bewaarde veldidentiteit is onvolledig of niet meer ondersteund",surfaceHandoffIssue:"Huidige handoff bevestigt de bewaarde instantie niet",fieldHandoffIssue:"Huidige handoff bevestigt het exacte bewaarde veld niet"});
+Object.assign(FX_WORDS.fr,{candidateCaptured:"Candidats compatibles capturés",candidateNone:"Aucun candidat compatible capturé",candidateUnknown:"Preuves des candidats non évaluées",candidateNonEntity:"Aucune association d’entité native publiée",instanceMinimumMissing:"L’instance enregistrée ne satisfait pas le minimum publié",instanceMinimumOK:"Minimum enregistré satisfait",instanceMinimumUnknown:"Minimum à revoir selon le descripteur",capturedMinimumOK:"Sources capturées compatibles avec le minimum",capturedMinimumMissing:"Les sources capturées ne satisfont pas le minimum",capturedMinimumUnknown:"Minimum capturé non évalué",fieldIdentityIssue:"Identité du champ enregistré incomplète ou non prise en charge",surfaceHandoffIssue:"La transmission actuelle ne confirme pas l’instance enregistrée",fieldHandoffIssue:"La transmission actuelle ne confirme pas le champ exact"});
+Object.assign(FX_WORDS.en,{candidateObservationOnly:"Matching observation without registry identity",noMinimumPublished:"No minimum published"});
+Object.assign(FX_WORDS.nl,{candidateObservationOnly:"Passende observatie zonder registry-identiteit",noMinimumPublished:"Geen minimum gepubliceerd"});
+Object.assign(FX_WORDS.fr,{candidateObservationOnly:"Observation compatible sans identité de registre",noMinimumPublished:"Aucun minimum publié"});
+Object.assign(FX_WORDS.en,{sourceHandoffIssue:"Current handoff does not confirm the selected source"});
+Object.assign(FX_WORDS.nl,{sourceHandoffIssue:"Huidige handoff bevestigt de gekozen bron niet"});
+Object.assign(FX_WORDS.fr,{sourceHandoffIssue:"La transmission actuelle ne confirme pas la source sélectionnée"});
 const FX_CARD_STYLE = `
 .fx-root{min-height:220px;background:var(--rhi-color-surface);border-radius:var(--rhi-radius-lg);color:var(--rhi-color-text)}
 .fx-content{padding:var(--rhi-space-4);display:grid;gap:var(--rhi-space-4)}
@@ -475,10 +500,11 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     this.attachShadow({mode:"open"});
     this._tab="overview"; this._kind=""; this._query=""; this._offset=0; this._limit=25;
     this._data=null; this._loading=false; this._error=""; this._hass=null;
-    this._loaded=false; this._config={};
+    this._loaded=false; this._config={};this._identityEpoch=0;this._overviewRequest=0;this._moduleFlight=null;this._exporting=false;
     this._scanConfirm=false; this._scanning=false;
     this._selectedDomain="";this._selectedConcept="";this._selectedIntegration="";
     this._moduleData=null;this._moduleLoading=false;this._moduleRequest=0;this._moduleValues=null;this._moduleError=false;this._pending=new Map();this._confirmAll=false;
+    this._choicePages=new Map();this._choiceQueries=new Map();
     this._saving=false;this._notice="";this._editRevision=null;this._expandedConcept="";this._pendingModuleSwitch="";this._review=false;this._savedConfirmed=false;
   }
   static getStubConfig(){return {type:"custom:rhi-foundation-engineering"};}
@@ -490,12 +516,28 @@ class RhiFoundationEngineeringCard extends HTMLElement {
   }
   set hass(hass){
     const previous=this._hass?.locale?.language||this._hass?.language;
+    const changed=!!this._hass&&(this._hass.user?.id!==hass?.user?.id||this._hass.user?.is_admin!==hass?.user?.is_admin);
     this._hass=hass;
+    if(changed){
+      ++this._identityEpoch;++this._overviewRequest;++this._moduleRequest;
+      this._data=null;this._moduleData=null;this._moduleValues=null;this._moduleFlight=null;
+      this._choicePages.clear();this._choiceQueries.clear();
+      this._loading=false;this._loaded=false;this._moduleLoading=false;this._moduleError=false;
+      this._saving=false;this._scanning=false;this._exporting=false;this._scanConfirm=false;
+      this._pending.clear();this._editRevision=null;this._review=false;this._confirmAll=false;
+      this._pendingModuleSwitch="";this._notice="";this._error="";this._selectedDomain="";this._selectedConcept="";this._tab="overview";this._query="";this._offset=0;
+    }
     const current=hass?.locale?.language||hass?.language;
-    if(!this._loaded && !this._loading)this._fetch();
+    if(!this._loaded&&!this._loading&&!this._error)this._fetch();
     else if(previous!==current)this._draw();
   }
-  connectedCallback(){if(this._hass&&!this._loaded&&!this._loading)this._fetch();}
+  connectedCallback(){if(this._hass&&!this._loaded&&!this._loading&&!this._error)this._fetch();}
+  _read(message){
+    const pending=this._hass.callWS(message);
+    if(typeof globalThis.setTimeout!=="function")return pending;
+    let timer;
+    return Promise.race([pending,new Promise((_,reject)=>{timer=globalThis.setTimeout(()=>reject(Error(this._t("readTimeout"))),30000);})]).finally(()=>globalThis.clearTimeout?.(timer));
+  }
   _t(key){
     const lang=String(this._hass?.locale?.language||this._hass?.language||"en").split(/[-_]/)[0].toLowerCase();
     return (FX_WORDS[lang]||FX_WORDS.en)[key]||FX_WORDS.en[key]||key;
@@ -507,27 +549,114 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     const modules=this._data?.modules||[];
     return modules.find(m=>m.domain_id===this._selectedDomain)||modules[0]||null;
   }
-  async _fetchModule(values=false){
+  _fetchModule(values=false){
     const module=this._module();
-    if(!module||!this._hass?.callWS||this._saving)return;
+    if(!module||!this._hass?.callWS||this._saving)return Promise.resolve();
+    const epoch=this._identityEpoch,key=JSON.stringify([epoch,module.domain_id,values]);
+    if(this._moduleFlight?.key===key)return this._moduleFlight.promise;
     const request=++this._moduleRequest;
+    this._choicePages.clear();this._choiceQueries.clear();
     if(this._moduleError)this._notice="";
     this._moduleLoading=true;this._moduleError=false;this._moduleData=null;this._moduleValues=null;
     this._draw();
-    try{
-      const result=await this._hass.callWS({
-        type:"rhi_foundation/engineering",module_export:module.domain_id,module_values:values,module_choices:!values
-      });
-      if(result?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1"||
-        result.module_id!==module.domain_id)throw Error("Invalid module evidence");
-      if(request===this._moduleRequest&&this._module()?.domain_id===result.module_id){
-        this._moduleData=result;this._moduleValues=values;
+    const promise=(async()=>{
+      try{
+        const result=await this._read({type:"rhi_foundation/engineering",module_export:module.domain_id,module_values:values,module_choices:!values});
+        if(result?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1"||result.module_id!==module.domain_id)throw Error("Invalid module evidence");
+        if(epoch===this._identityEpoch&&request===this._moduleRequest&&this._module()?.domain_id===result.module_id){
+          this._moduleData=result;this._moduleValues=values;
+        }
+      }catch(e){
+        if(epoch===this._identityEpoch&&request===this._moduleRequest){
+          this._notice=e?.code==="unauthorized"?this._t("noAdmin"):String(e?.message||e);this._moduleError=true;
+          if(e?.code==="unauthorized"){this._data=null;this._loaded=false;this._error=this._notice;this._pending.clear();this._editRevision=null;}
+        }
+      }finally{
+        if(epoch===this._identityEpoch&&request===this._moduleRequest){
+          this._moduleLoading=false;this._moduleFlight=null;this._draw();
+        }
       }
-    }catch(e){
-      if(request===this._moduleRequest){this._notice=String(e?.message||e);this._moduleError=true;}
-    }finally{
-      if(request===this._moduleRequest){this._moduleLoading=false;this._draw();}
+    })();
+    this._moduleFlight={key,promise};
+    return promise;
+  }
+  _choiceKey(target){
+    return JSON.stringify([target.concept_id,target.kind,target.source_id||"",target.surface_id||"",target.field_id||""]);
+  }
+  _choiceRow(target){
+    const live=this._moduleData?.native_choices?.[target.concept_id];
+    const initial=target.kind==="device"?live?.sources?.find(row=>row.source_id===target.source_id):
+      live?.fields?.find(row=>row.surface_id===target.surface_id&&row.field_id===target.field_id);
+    const page=this._choicePages.get(this._choiceKey(target));
+    return page?.choice||initial;
+  }
+  _choiceLabel(row){
+    return [row.display_name||row.id,row.area,row.source].filter(Boolean).join(" · ");
+  }
+  _choiceControls(target,row,disabled=false){
+    const info=row?.pagination;
+    if(!info||(!row.truncated&&!info.query&&info.offset===0&&info.filtered_count<=info.limit))return "";
+    const key=this._choiceKey(target),page=this._choicePages.get(key);
+    const loading=page?.loading===true,locked=disabled||loading||this._saving;
+    const query=this._choiceQueries.get(key)??info.query;
+    const count=info.filtered_count?Math.min(info.offset+1,info.filtered_count)+"–"+Math.min(info.offset+info.page_count,info.filtered_count):"0";
+    return `<tr><td colspan="3"><form class="fx-toolbar" data-fx-choice="${this._esc(key)}">
+      <input class="fx-select" type="search" data-fx-choice-query="${this._esc(key)}" maxlength="96"
+        aria-label="${this._esc(this._t("choiceSearch"))}" placeholder="${this._esc(this._t("choiceSearch"))}"
+        value="${this._esc(query)}" ${locked?"disabled":""}>
+      <button class="fx-action" type="submit" ${locked?"disabled":""}>${this._esc(this._t("search"))}</button>
+      <button class="fx-action" type="button" data-fx-choice-nav="prev" ${locked||!info.offset?"disabled":""}>${this._esc(this._t("prev"))}</button>
+      <button class="fx-action" type="button" data-fx-choice-nav="next" ${locked||!info.has_more?"disabled":""}>${this._esc(this._t("next"))}</button>
+      <span class="fx-muted" role="status">${this._esc(loading?this._t("loadingEvidence"):count+" / "+info.filtered_count)}</span>
+      ${page?.error?`<span class="fx-warn" role="status">${this._esc(page.error)}</span>`:""}
+      </form></td></tr>`;
+  }
+  _choiceTarget(key){
+    const [concept_id,kind,source_id,surface_id,field_id]=JSON.parse(key);
+    return kind==="device"?{concept_id,kind,source_id}:{concept_id,kind,surface_id,field_id};
+  }
+  async _fetchChoicePage(target,query,offset,limit=50){
+    const module=this._module(),data=this._moduleData,base=this._choiceRow(target);
+    if(this._saving||this._loading||this._moduleLoading||this._moduleValues!==false||!module||
+       data?.module_id!==module.domain_id||!base||!Number.isInteger(data.configuration_revision))return;
+    if(this._pending.size&&this._editRevision!==data.configuration_revision){
+      this._notice=this._t("notSaved")+" stale_configuration_revision";this._draw();return;
     }
+    const key=this._choiceKey(target),epoch=this._identityEpoch,request=this._moduleRequest;
+    const concept=data.concepts.find(row=>row.concept_id===target.concept_id);
+    const changeKey=target.kind==="device"?[target.concept_id,"integration",target.source_id].join("|"):
+      [target.concept_id,"entity",target.surface_id+"."+target.field_id].join("|");
+    const pending=this._pending.get(changeKey);
+    const retained_ids=target.kind==="device"?(pending?.selected_device_ids||
+      concept?.selected_integrations?.find(row=>row.integration_domain===target.source_id)?.device_selection?.selected_device_ids||[])
+      :pending?.selected&&pending.source_registry_id?[pending.source_registry_id]:[];
+    const page={loading:true,choice:base,error:""};
+    this._choicePages.set(key,page);this._choiceQueries.set(key,query);this._draw();
+    const active=()=>epoch===this._identityEpoch&&request===this._moduleRequest&&
+      this._moduleData===data&&this._choicePages.get(key)===page;
+    try{
+      const response=await this._read({type:"rhi_foundation/engineering",choice_page:{
+        module_id:module.domain_id,...target,expected_revision:data.configuration_revision,
+        query,offset,limit,retained_ids:retained_ids.filter(id=>id!=="__all_matching__")
+      }});
+      if(!active())return;
+      const choice=response?.choice,info=choice?.pagination;
+      if(response?.contract!=="RHI_FOUNDATION_MODULE_CHOICE_PAGE_V1"||response.module_id!==module.domain_id||
+        response.configuration_revision!==data.configuration_revision||response.concept_id!==target.concept_id||
+        response.kind!==target.kind||!info||info.offset!==offset||info.query!==query.trim()||info.limit!==limit||
+        (target.kind==="device"?choice.source_id!==target.source_id||!choice.eligible:
+          choice.surface_id!==target.surface_id||choice.field_id!==target.field_id))
+        throw Error("stale_choice_page");
+      page.choice=choice;this._choiceQueries.set(key,info.query);
+    }catch(error){
+      if(!active())return;
+      if(error?.code==="unauthorized"){
+        ++this._identityEpoch;++this._moduleRequest;this._data=null;this._moduleData=null;this._loaded=false;
+        this._choicePages.clear();this._choiceQueries.clear();this._pending.clear();this._editRevision=null;
+        this._error=this._t("noAdmin");this._draw();return;
+      }
+      page.error=this._t("choiceReadFailed")+" "+String(error?.message||error);
+    }finally{if(active()){page.loading=false;this._draw();}}
   }
   _download(name,data){
     const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -537,30 +666,35 @@ class RhiFoundationEngineeringCard extends HTMLElement {
   }
   async _exportModule(){
     const module=this._module();
-    if(!module||!this._hass?.callWS)return;
+    if(!module||!this._hass?.callWS||this._exporting)return;
+    const epoch=this._identityEpoch;this._exporting=true;this._draw();
     try{
-      const data=await this._hass.callWS({
-        type:"rhi_foundation/engineering",module_export:module.domain_id,module_values:true
+      const data=await this._read({
+        type:"rhi_foundation/engineering",module_export:module.domain_id,module_values:true,module_full_export:true
       });
-      if(data?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1")throw Error("Module export rejected");
+      if(epoch!==this._identityEpoch)return;
+      if(data?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1"||data.module_id!==module.domain_id)throw Error("Module export rejected");
       this._download("foundation-"+module.domain_id+"-evidence.json",data);
       if(data.status!=="COMPLETE_TECHNICAL")this._notice=this._t("notCaptured");
-    }catch(e){this._notice=String(e?.message||e);}
-    this._draw();
+    }catch(e){if(epoch===this._identityEpoch)this._notice=String(e?.message||e);}
+    finally{if(epoch===this._identityEpoch){this._exporting=false;this._draw();}}
   }
   async _exportSite(){
     const info=this._data?.inventory||{};
+    if(this._exporting)return;
     if(!["COMPLETE_TECHNICAL","PARTIAL_HOLD"].includes(info.status)||!info.snapshot_id){
       this._notice=this._t("notCaptured");this._draw();return;
     }
+    const epoch=this._identityEpoch;this._exporting=true;this._draw();
     try{
       const rows=[];let offset=0;let first=null;
       do{
-        const reply=await this._hass.callWS({
+        const reply=await this._read({
           type:"call_service",domain:"rhi_foundation",service:"get_site_inventory",
           service_data:{refresh:false,snapshot_id:info.snapshot_id,offset,limit:200},
           return_response:true
         });
+        if(epoch!==this._identityEpoch)return;
         const page=reply?.response||reply;
         if(!Array.isArray(page?.entries)||page.snapshot_id!==info.snapshot_id||
            page.offset!==offset||page.row_count!==info.row_count||
@@ -575,13 +709,25 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       }while(offset<info.row_count);
       if(rows.length!==info.row_count)throw Error("Incomplete site export");
       this._download("foundation-site-inventory.json",{...first,rows});
-    }catch(e){this._notice=String(e?.message||e);this._draw();}
+    }catch(e){if(epoch===this._identityEpoch)this._notice=String(e?.message||e);}
+    finally{if(epoch===this._identityEpoch){this._exporting=false;this._draw();}}
+  }
+  _changeKey(change){
+    return [change.concept_id,change.source_kind,
+      change.source_kind==="entity"?change.surface_id+"."+change.field_id:
+        change.source_kind==="surface"?change.source_id+"."+change.instance_id:change.source_id].join("|");
   }
   _stage(change){
-    if(this._saving)return;
-    if(!this._pending.size)this._editRevision=this._data?.configuration_revision;
-    const key=[change.concept_id,change.source_kind,
-      change.source_kind==="entity"?change.surface_id+"."+change.field_id:change.source_id].join("|");
+    if(this._saving||this._loading||this._moduleLoading||this._moduleData?.module_id!==this._module()?.domain_id||this._moduleValues!==false)return;
+    if(!this._pending.size)this._editRevision=this._moduleData?.configuration_revision;
+    if(!Number.isInteger(this._editRevision)||this._editRevision!==this._moduleData?.configuration_revision){
+      this._notice=this._t("notSaved")+" stale_configuration_revision";this._draw();return;
+    }
+    const key=this._changeKey(change);
+    const conflicting=[...this._pending.values()].some(other=>other.concept_id===change.concept_id&&(
+      change.source_kind==="surface"&&other.source_kind==="entity"&&other.surface_id===change.source_id||
+      change.source_kind==="entity"&&other.source_kind==="surface"&&other.source_id===change.surface_id));
+    if(conflicting)return;
     this._pending.set(key,change);
     this._review=false;this._confirmAll=false;this._notice="";
     this._draw();
@@ -590,7 +736,9 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     if(!data||!Array.isArray(data.concepts))return false;
     return changes.every(change=>{
       const concept=data.concepts.find(c=>c.concept_id===change.concept_id);
-      if(!concept)return false;
+      // An unpublished concept disappears when its last saved selection is
+      // removed. This can only confirm a removal at an already verified revision.
+      if(!concept)return change.selected===false;
       if(change.source_kind==="integration"){
         const saved=(concept.selected_integrations||[]).find(
           row=>row.integration_domain===change.source_id);
@@ -605,58 +753,83 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         return actual.length===requested.length&&
           requested.every(id=>actual.includes(id));
       }
+      if(change.source_kind==="surface"){
+        return change.selected===false&&!(concept.selected_surfaces||[]).some(
+          row=>row.surface_id===change.source_id&&row.instance_id===change.instance_id);
+      }
       if(change.source_kind==="entity"){
         const saved=(concept.selected_surfaces||[]).find(
-          row=>row.surface_id===change.surface_id)?.fields?.find(
-          row=>row.field_id===change.field_id)?.source_identity?.current_entity_id;
-        return change.selected?saved===change.source_id:!saved;
+          row=>row.surface_id===change.surface_id&&row.instance_id==="singleton")?.fields?.find(
+          row=>row.field_id===change.field_id)?.source_identity;
+        return change.selected?(change.source_registry_id?saved?.entity_registry_id===change.source_registry_id:saved?.current_entity_id===change.source_id):!saved;
       }
       return false;
     });
   }
   async _saveModule(){
     const module=this._module();
-    if(!module||!this._pending.size||this._saving||!this._review)return;
+    if(!module||!this._pending.size||this._saving||!this._review||this._loading||this._moduleLoading||this._moduleData?.module_id!==module.domain_id||this._moduleValues!==false)return;
+    if(this._editRevision!==this._moduleData.configuration_revision){
+      this._notice=this._t("notSaved")+" stale_configuration_revision";this._draw();return;
+    }
     if([...this._pending.values()].some(change=>change.selected&&
       change.device_filter_mode==="all_matching")&&!this._confirmAll){
       this._notice=this._t("scopeConfirm");this._draw();return;
     }
     const changes=[...this._pending.values()];
-    const originalRevision=this._editRevision;
+    const originalRevision=this._editRevision,epoch=this._identityEpoch;
     this._saving=true;this._notice="";
-    ++this._moduleRequest;this._moduleLoading=false;
+    ++this._moduleRequest;this._moduleLoading=false;this._moduleFlight=null;
+    this._choicePages.clear();this._choiceQueries.clear();
     this._draw();
     try{
       const response=await this._hass.callWS({type:"rhi_foundation/engineering",save_module:{
         module_id:module.domain_id,expected_revision:originalRevision,
         changes,confirm_all:this._confirmAll
       }});
+      if(epoch!==this._identityEpoch)return;
       if(!response?.saved){
         if(response?.configuration_revision!==originalRevision)throw Error("stale_configuration_revision");
         this._pending.clear();this._editRevision=null;this._review=false;this._confirmAll=false;
         this._notice=this._t("noChange");return;
       }
-      const [view,evidence]=await Promise.all([
-        this._hass.callWS({type:"rhi_foundation/engineering",kind:this._kind,
-          offset:this._offset,limit:this._limit,query:this._query}),
-        this._hass.callWS({type:"rhi_foundation/engineering",
-          module_export:module.domain_id,module_choices:true})
-      ]);
-      if(view?.configuration_revision!==response.configuration_revision||
-        evidence?.module_id!==module.domain_id||!this._readbackMatches(changes,evidence))
+      const view=await this._read({type:"rhi_foundation/engineering",kind:this._kind,
+        offset:this._offset,limit:this._limit,query:this._query});
+      if(epoch!==this._identityEpoch)return;
+      if(view?.contract!=="RHI_FOUNDATION_ENGINEERING_VIEW_V1"||view.read_only!==true||
+        view.configuration_revision!==response.configuration_revision||!Array.isArray(view.modules))
         throw Error("no_authoritative_readback");
-      this._data=view;this._moduleData=evidence;this._moduleValues=false;this._moduleError=false;this._loaded=true;
+      const remaining=view.modules.some(row=>row.domain_id===module.domain_id);
+      let evidence=null;
+      if(remaining){
+        evidence=await this._read({type:"rhi_foundation/engineering",
+          module_export:module.domain_id,module_choices:true});
+        if(epoch!==this._identityEpoch)return;
+        if(evidence?.contract!=="RHI_FOUNDATION_MODULE_EVIDENCE_V1"||
+          evidence.configuration_revision!==response.configuration_revision||
+          evidence.module_id!==module.domain_id||!this._readbackMatches(changes,evidence))
+          throw Error("no_authoritative_readback");
+        if(!evidence.concepts.some(row=>row.concept_id===this._selectedConcept))
+          this._selectedConcept="";
+      }else{
+        // The authoritative full module list contains persisted intent even
+        // without publications. Absence at this exact revision proves removal only.
+        if(!changes.every(change=>change.selected===false))throw Error("no_authoritative_readback");
+        this._selectedDomain="";this._selectedConcept="";this._tab="overview";
+      }
+      this._data=view;this._moduleData=evidence;this._moduleValues=evidence?false:null;this._moduleError=false;this._loaded=true;
       this._pending.clear();this._editRevision=null;this._confirmAll=false;
       this._review=false;this._pendingModuleSwitch="";
       this._notice=this._t("saveReadback");
     }catch(e){
       // The server may have committed before transport/readback failure.
       // Never claim failure or blindly retry; keep the staged intent visible.
+      if(epoch!==this._identityEpoch)return;
       const reason=String(e?.message||e);
       this._notice=this._t("notSaved")+" "+
         (reason.includes("integration_scope_requires_explicit_confirmation")?
           this._t("noDeviceScope"):reason);
-    }finally{this._saving=false;this._draw();}
+    }finally{if(epoch===this._identityEpoch){this._saving=false;this._draw();}}
   }
   _friendlyStatus(state){
     return {SELECTED_UNVERIFIED:this._t("configured"),
@@ -669,34 +842,41 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       ?"fx-warn":"fx-bad";
   }
   async _fetch(){
-    if(!this._hass?.callWS||this._loading)return;
+    if(!this._hass?.callWS||this._loading||this._saving)return;
+    const epoch=this._identityEpoch,request=++this._overviewRequest;
+    ++this._moduleRequest;this._moduleFlight=null;this._moduleLoading=false;this._moduleData=null;this._moduleValues=null;
+    this._choicePages.clear();this._choiceQueries.clear();
     this._loading=true;this._error="";this._draw();
     try{
-      const reply=await this._hass.callWS({type:"rhi_foundation/engineering",
-        kind:this._kind,offset:this._offset,limit:this._limit,query:this._query});
-      if(reply?.contract!=="RHI_FOUNDATION_ENGINEERING_VIEW_V1"||reply?.read_only!==true)
-        throw Error("Foundation engineering response contract mismatch");
-      this._data=reply;this._loaded=true;
-      if(this._tab!=="overview")await this._fetchModule(this._tab==="diagnostics");
+      const reply=await this._read({type:"rhi_foundation/engineering",kind:this._kind,offset:this._offset,limit:this._limit,query:this._query});
+      if(epoch!==this._identityEpoch||request!==this._overviewRequest)return;
+      if(reply?.contract!=="RHI_FOUNDATION_ENGINEERING_VIEW_V1"||reply?.read_only!==true)throw Error("Foundation engineering response contract mismatch");
+      this._data=reply;this._loaded=true;this._loading=false;
+      if(this._tab!=="overview"&&this._module())await this._fetchModule(this._tab==="diagnostics");
+      else this._draw();
     }catch(e){
+      if(epoch!==this._identityEpoch||request!==this._overviewRequest)return;
       this._error=String(e?.code==="unauthorized"?this._t("noAdmin"):e?.message||this._t("loadError"));
-      this._data=null;this._loaded=false;
-    }finally{this._loading=false;this._draw();}
+      this._data=null;this._moduleData=null;this._loaded=false;
+      if(e?.code==="unauthorized"){this._pending.clear();this._editRevision=null;this._review=false;this._confirmAll=false;}
+      this._loading=false;this._draw();
+    }
   }
   async _captureSite(){
     // Reuse the existing administrator-only Foundation Site Inventory service.
     // Never capture on card load or as a background refresh. Explicit action only.
     if(!this._scanConfirm||this._scanning||!this._hass?.callWS)return;
-    this._scanning=true;this._error="";this._draw();
+    const epoch=this._identityEpoch;this._scanning=true;this._error="";this._draw();
     try{
       await this._hass.callWS({type:"call_service",domain:"rhi_foundation",
         service:"get_site_inventory",service_data:{refresh:true,offset:0,limit:1},
         return_response:true});
+      if(epoch!==this._identityEpoch)return;
       this._scanConfirm=false;this._offset=0;this._loaded=false;
       await this._fetch();
     }catch(e){
-      this._error=this._t("scanFailed")+" "+String(e?.message||e?.code||"");
-    }finally{this._scanning=false;this._draw();}
+      if(epoch===this._identityEpoch)this._error=this._t("scanFailed")+" "+String(e?.message||e?.code||"");
+    }finally{if(epoch===this._identityEpoch){this._scanning=false;this._draw();}}
   }
   _scanAction(){
     if(this._scanConfirm)return `<div class="fx-card" role="group" aria-label="${this._esc(this._t("scanConfirm"))}">
@@ -736,6 +916,16 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       selected_resource_not_in_inventory:"captureMismatch",
       selected_entity_not_in_inventory:"captureMismatch",
       field_evidence_unavailable:"fieldIssue",
+      selected_field_incompatible:"selectedFieldIncompatible",
+      selected_field_missing:"captureMismatch",
+      selected_field_identity_incomplete:"fieldIdentityIssue",
+      selected_field_unsupported:"fieldIdentityIssue",
+      selected_surface_minimum_missing:"instanceMinimumMissing",
+      selected_source_handoff_review:"sourceHandoffIssue",
+      selected_surface_handoff_missing:"surfaceHandoffIssue",
+      selected_surface_handoff_ambiguous:"surfaceHandoffIssue",
+      selected_surface_handoff_review:"surfaceHandoffIssue",
+      selected_field_handoff_review:"fieldHandoffIssue",
       framework_provider_unavailable_or_invalid:"providerIssue",
       publisher_or_specification_unavailable:"providerIssue",
       configured_device_scope_missing_or_invalid:"nativeIdentityIncomplete"
@@ -822,7 +1012,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
     const active=this._module(),data=this._moduleData;
     if(!active)return rhiUxState({state:"unavailable",title:this._t("noModules")});
     if(!data||data.module_id!==active.domain_id)
-      return rhiUxState({state:this._moduleError?"unavailable":"loading",title:this._t("refresh")});
+      return rhiUxState({state:this._moduleError?"unavailable":"loading",title:this._t(this._moduleError?"moduleReadFailed":"loadingEvidence")});
     const native=data.native_choices||{},partial=this._isModulePartial(data);
     const concepts=data.concepts||[];
     if(!this._selectedConcept&&concepts.length)this._selectedConcept=concepts[0].concept_id;
@@ -854,6 +1044,8 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       const trace=(data.runtime_diagnostics||[]).find(x=>x.concept_id===c.concept_id)||{};
       const handoffs=(data.selected_input_handoff?.inputs||[])
         .filter(item=>item.concept_id===c.concept_id);
+      const surfaceHandoffs=(data.selected_input_handoff?.configured_surfaces||[])
+        .filter(item=>item.concept_id===c.concept_id);
       const invalidRegistryStates=new Set([
         "IDENTITY_INCOMPLETE","ENTITY_MISSING","ENTITY_DISABLED","REGISTRY_CONFLICT"
       ]);
@@ -876,8 +1068,10 @@ class RhiFoundationEngineeringCard extends HTMLElement {
           <summary><span>${this._esc(c.display_name)}</span>
             <small class="fx-muted">${this._esc(saved)} · ${this._esc(status)}</small></summary>
         </details>`;
-      const srcRows=sources.map(src=>{
-        const name=src.source_id;
+      const srcRows=sources.map(initial=>{
+        const name=initial.source_id,target={concept_id:c.concept_id,kind:"device",source_id:name};
+        const src=this._choiceRow(target)||initial;
+        const paging=this._choicePages.get(this._choiceKey(target))?.loading===true;
         const old=(c.selected_integrations||[]).find(x=>x.integration_domain===name);
         const pending=this._pending.get([c.concept_id,"integration",name].join("|"));
         const checked=pending?.selected??Boolean(old);
@@ -888,55 +1082,89 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         const chosen=pending?.selected_device_ids||savedIds;
         const mode=pending?.device_filter_mode||old?.device_selection?.device_filter_mode||
           "specific_devices";
-        const retained=chosen.filter(id=>!candidates.some(x=>x.id===id));
+        const retained=chosen.filter(id=>id!=="__all_matching__"&&!candidates.some(x=>x.id===id));
         return `<tr class="fx-source-row"><td><strong>${this._esc(src.display_name||sourceName(name))}</strong>
-            ${!src.eligible&&live.sources?.length?`<div class="fx-subline fx-warn">${this._esc(this._t("notFoundSource"))}</div>`:""}
-            ${src.eligible&&!candidates.length?`<div class="fx-subline fx-warn">${this._esc(this._t("noDeviceScope"))}</div>`:""}
+            ${!src.eligible?`<div class="fx-subline fx-warn">${this._esc(this._t(old?"notFoundSource":"publishedUnavailable"))}</div>`:""}
+            ${src.eligible&&src.device_count===0?`<div class="fx-subline fx-warn">${this._esc(this._t("noDeviceScope"))}</div>`:""}
           </td><td>
           <select class="fx-select fx-scope" data-fx-mode="${this._esc(name)}"
-            data-fx-concept="${this._esc(c.concept_id)}" ${!src.eligible&&live.sources?.length?"disabled":""}>
+            data-fx-concept="${this._esc(c.concept_id)}" ${!src.eligible||paging?"disabled":""}>
             <option value="specific_devices" ${mode==="specific_devices"?"selected":""}>${this._esc(this._t("specific"))}</option>
             <option value="all_matching" ${mode==="all_matching"?"selected":""}>${this._esc(this._t("matching"))}</option>
           </select></td>
           <td><input type="checkbox" aria-label="${this._esc(src.display_name||name)}"
             data-fx-integration="${this._esc(name)}" data-fx-concept="${this._esc(c.concept_id)}"
-            ${checked?"checked":""} ${!src.eligible&&live.sources?.length?"disabled":""}></td></tr>
-          ${candidates.map(d=>`<tr><td><span class="fx-subsource">↳ ${this._esc(d.display_name||d.id)}</span></td>
+            ${checked?"checked":""} ${paging||!src.eligible&&!checked?"disabled":""}></td></tr>
+          ${candidates.map(d=>`<tr><td><span class="fx-subsource">↳ ${this._esc(this._choiceLabel(d))}</span>${d.outside_page?`<div class="fx-subline">${this._esc(this._t("outsidePage"))}</div>`:""}</td>
             <td class="fx-muted">${this._esc(this._t("scopeSpecific"))}</td>
             <td><input type="checkbox" aria-label="${this._esc(d.display_name||d.id)}"
               data-fx-device="${this._esc(d.id)}" data-fx-integration="${this._esc(name)}"
               data-fx-concept="${this._esc(c.concept_id)}" ${chosen.includes(d.id)?"checked":""}
-              ${!src.eligible&&live.sources?.length?"disabled":""}></td></tr>`).join("")}
-          ${retained.map(id=>`<tr><td><span class="fx-subsource fx-warn">↳ ${this._esc(this._t("notFoundSource"))}</span>
+              ${!src.eligible||paging?"disabled":""}></td></tr>`).join("")}
+          ${retained.map(id=>`<tr><td><span class="fx-subsource fx-warn">↳ ${this._esc(this._t(pending?"selectionNeedsCheck":"notFoundSource"))}</span>
             <details class="fx-technical"><summary>${this._esc(this._t("details"))}</summary><code>${this._esc(id)}</code></details></td>
-            <td>${this._esc(this._t("specific"))}</td><td><input type="checkbox" checked disabled></td></tr>`).join("")}
-          ${src.truncated?`<tr><td colspan="3" class="fx-warn">${this._esc(this._t("nativeFallback"))}: ${this._esc(src.device_count)} ${this._esc(this._t("selectedItems"))}</td></tr>`:""}`;
+            <td>${this._esc(this._t("specific"))}</td><td><input type="checkbox" checked aria-label="${this._esc(id)}"
+              data-fx-retained-device="${this._esc(id)}" data-fx-integration="${this._esc(name)}" data-fx-concept="${this._esc(c.concept_id)}"
+              ${!src.eligible||paging?"disabled":""}></td></tr>`).join("")}
+          ${this._choiceControls(target,src,!src.eligible)}`;
       }).join("");
+      const retainedRows=(c.selected_surfaces||[]).map(instance=>{
+        const removal={concept_id:c.concept_id,source_kind:"surface",source_id:instance.surface_id,
+          instance_id:instance.instance_id,surface_fingerprint:instance.surface_fingerprint??null,selected:false};
+        const pending=this._pending.has(this._changeKey(removal));
+        const editing=[...this._pending.values()].some(change=>change.concept_id===c.concept_id&&
+          change.source_kind==="entity"&&change.surface_id===instance.surface_id);
+        const status=instance.descriptor_status==="missing"?"surfaceMissing":
+          instance.descriptor_status==="changed"?"surfaceChanged":"surfaceSaved";
+        const label=instance.display_name||instance.surface_id;
+        return `<tr><td><strong>${this._esc(label)}</strong>
+          <div class="fx-subline">${this._esc(this._t(status))} · ${this._esc(instance.instance_id||"")}</div>
+          <details class="fx-technical"><summary>${this._esc(this._t("details"))}</summary>
+          ${(instance.fields||[]).map(field=>`<div class="fx-subline fx-code">${this._esc(field.field_id)} ·
+            ${this._esc(field.source_identity?.current_entity_id||field.source_identity?.entity_registry_id||"")}</div>`).join("")}</details></td>
+          <td>${this._esc(this._t(pending?"removeSurface":"keepSurface"))}</td>
+          <td><input type="checkbox" aria-label="${this._esc(this._t("keepSurface")+" · "+label+" · "+instance.instance_id)}"
+            data-fx-retained-surface="${this._esc(instance.surface_id)}" data-fx-instance="${this._esc(instance.instance_id)}"
+            data-fx-concept="${this._esc(c.concept_id)}" ${pending?"":"checked"}
+            ${editing||!instance.instance_id?"disabled":""}></td></tr>`;
+      }).join("");
+      const requirementLabel=field=>this._t({
+        required:"requiredWithinInstance",alternative:"alternativeWithinInstance",optional:"optionalField"
+      }[field?.requirement]||"requiredOptional");
+      const candidateLabel=field=>this._t({
+        COMPATIBLE_CAPTURED:"candidateCaptured",NO_COMPATIBLE_CAPTURED:"candidateNone",
+        NOT_ASSESSED:"candidateUnknown",NOT_ENTITY_SOURCE:"candidateNonEntity",
+        OBSERVATION_ONLY_CAPTURED:"candidateObservationOnly"
+      }[field?.candidate_evidence_status]||"candidateUnknown");
       const fields=(c.configuration_fields||[]).map(field=>{
-        const old=(c.selected_surfaces||[]).find(row=>row.surface_id===field.surface_id)
-          ?.fields?.find(row=>row.field_id===field.field_id)
-          ?.source_identity?.current_entity_id||"";
+        const saved=(c.selected_surfaces||[]).find(row=>row.surface_id===field.surface_id&&row.instance_id==="singleton")
+          ?.fields?.find(row=>row.field_id===field.field_id)?.source_identity;
+        const removing=[...this._pending.values()].some(change=>change.concept_id===c.concept_id&&
+          change.source_kind==="surface"&&change.source_id===field.surface_id);
+        const old=saved?.current_entity_id||"";
         const pending=this._pending.get([c.concept_id,"entity",field.surface_id+"."+field.field_id].join("|"));
-        const named=(live.fields||[]).find(x=>x.surface_id===field.surface_id&&x.field_id===field.field_id);
-        const current=pending?(pending.selected?pending.source_id:""):
-          (named?.saved_current_entity_id||old);
-        const choices=named?.candidates?.length?named.candidates:
-          (c.evidence||[]).filter(row=>row.kind==="entity"&&row.entity_registry_id
-            &&!row.disabled_by&&(row.technical_capabilities||[]).some(cap=>
-              (field.technical_capabilities||[]).includes(cap))
-            &&(!field.units?.length||field.units.includes(row.native_unit)))
-            .map(row=>({id:row.current_entity_id,display_name:row.name||row.current_entity_id}));
+        const target={concept_id:c.concept_id,kind:"entity",surface_id:field.surface_id,field_id:field.field_id};
+        const named=this._choiceRow(target),paging=this._choicePages.get(this._choiceKey(target))?.loading===true;
+        // Only a matching registry identity may represent a pending entity
+        // after another native page read; a reused entity name is not a match.
+        const choices=Array.isArray(named?.candidates)?named.candidates:[];
+        const stagedChoice=pending?.selected?choices.find(row=>pending.source_registry_id?
+          row.entity_registry_id===pending.source_registry_id:row.id===pending.source_id):null;
+        const current=pending?(stagedChoice?.id||""):(named?.saved_current_entity_id||"");
+        const stagedMissing=!!pending?.selected&&!stagedChoice;
+        const missing=!pending&&!!old&&!named?.saved_current_entity_id;
         return `<tr><td><strong>${this._esc(field.display_name||field.field_id)}</strong>
-          <div class="fx-subline">${this._esc(this._t("directSource"))}</div></td>
+          <div class="fx-subline">${this._esc(this._t("directSource"))} · ${this._esc(requirementLabel(field))}</div>
+          <div class="fx-subline">${this._esc(candidateLabel(field))}</div></td>
           <td><select class="fx-select" data-fx-field="${this._esc(field.field_id)}"
             data-fx-surface="${this._esc(field.surface_id)}"
             data-fx-concept="${this._esc(c.concept_id)}"
-            ${field.cardinality==="singleton"&&field.allowed_source_kinds?.includes("entity")?"":"disabled"}>
+            ${!removing&&!paging&&named&&field.cardinality==="singleton"&&field.allowed_source_kinds?.includes("entity")?"":"disabled"}>
             <option value="">${this._esc(this._t("noSelection"))}</option>
-            ${current&&!choices.some(x=>x.id===current)?`<option value="${this._esc(current)}" selected>${this._esc(this._t("notFoundSource"))}</option>`:""}
-            ${choices.map(x=>`<option value="${this._esc(x.id)}" ${current===x.id?"selected":""}>${this._esc(x.display_name||x.id)}</option>`).join("")}
-          </select></td><td><span class="fx-muted">${current?"✓":"—"}</span></td></tr>
-          ${named?.truncated?`<tr><td colspan="3" class="fx-warn">${this._esc(this._t("nativeFallback"))} · ${this._esc(named.candidate_count)}</td></tr>`:""}`;
+            ${missing||stagedMissing?`<option value="__retained_missing__" selected disabled>${this._esc(this._t(stagedMissing?"selectionNeedsCheck":"notFoundSource"))}${stagedMissing?" · "+this._esc(pending.source_id):""}</option>`:current&&!choices.some(x=>x.id===current)?`<option value="__retained_missing__" selected disabled>${this._esc(this._t("notFoundSource"))} · ${this._esc(current)}</option>`:""}
+            ${choices.map(x=>`<option value="${this._esc(x.id)}" ${current===x.id?"selected":""}>${this._esc(this._choiceLabel(x))}</option>`).join("")}
+          </select></td><td><span class="fx-muted">${missing||stagedMissing?this._esc(this._t("needsReview")):current?"✓":"—"}</span></td></tr>
+          ${this._choiceControls(target,named,removing)}`;
       }).join("");
       const technical=`<details class="fx-technical"><summary>${this._esc(this._t("detailsStatus"))}</summary>
         <div class="fx-list">
@@ -971,15 +1199,34 @@ class RhiFoundationEngineeringCard extends HTMLElement {
             <code class="fx-code">${this._esc(JSON.stringify(item))}</code></details>
         </div>`;
       }).join("");
+      const directSummary=(c.configured_instance_assessments||[]).map(item=>{
+        const instance=(c.selected_surfaces||[]).find(row=>row.surface_id===item.surface_id&&row.instance_id===item.instance_id);
+        const handoff=surfaceHandoffs.find(row=>row.surface_id===item.surface_id&&row.instance_id===item.instance_id);
+        const label=instance?.display_name||item.surface_id;
+        return `<div class="fx-item"><strong>${this._esc(label)} · ${this._esc(item.instance_id||"")}</strong>
+          <p>${this._esc(this._t({SATISFIED:"instanceMinimumOK",NOT_SATISFIED:"instanceMinimumMissing",NO_MINIMUM_PUBLISHED:"noMinimumPublished"}[item.selection_minimum_status]||"instanceMinimumUnknown"))}
+            · ${this._esc(this._t({SATISFIED:"capturedMinimumOK",NOT_SATISFIED:"capturedMinimumMissing",NO_MINIMUM_PUBLISHED:"noMinimumPublished"}[item.captured_minimum_status]||"capturedMinimumUnknown"))}</p>
+          <details class="fx-technical"><summary>${this._esc(this._t("showDetails"))}</summary>
+            <code class="fx-code">${this._esc(JSON.stringify({assessment:item,handoff:handoff||null}))}</code></details></div>`;
+      }).join("");
+      const fieldSummary=(c.configuration_fields||[]).map(field=>`<div class="fx-subline">${this._esc(field.display_name||field.field_id)} · ${this._esc(requirementLabel(field))} · ${this._esc(candidateLabel(field))}</div>`).join("");
       const body=diagnostics?`<div class="fx-list">
-          ${handoffSummary}
+          ${handoffSummary}${directSummary}
+          ${fieldSummary?`<details class="fx-technical"><summary>${this._esc(this._t("requiredOptional"))}</summary>${fieldSummary}</details>`:""}
           ${partial?"":`<p class="fx-muted">${this._esc(this._t("statusSelected"))}</p>`}
           ${problems.length?problems.map(problem=>{
             const ref=String(problem).split(":");
+            const fieldIssue=ref[0].startsWith("selected_field_");
+            const surfaceIssue=ref[0].startsWith("selected_surface_");
             const identified=(c.configuration_fields||[]).find(field=>
-              ref.slice(1).join(":")===field.surface_id+"."+field.field_id);
+              (fieldIssue?ref[1]:ref.slice(1).join(":"))===field.surface_id+"."+field.field_id);
+            const affected=(fieldIssue&&identified||surfaceIssue)?
+              (c.selected_surfaces||[]).find(row=>row.surface_id===(identified?.surface_id||ref[1])&&
+                row.instance_id===ref.slice(2).join(":")):null;
             const message=this._problemGuidance(problem)+
-              (identified?" · "+(identified.display_name||this._t("requiredOptional")):"");
+              (identified?" · "+(identified.display_name||this._t("requiredOptional"))+
+                " · "+requirementLabel(identified):"")+
+              (affected?" · "+(affected.display_name||affected.surface_id)+" · "+affected.instance_id:"");
             return `<div class="fx-item fx-context">
               <span>${this._esc(message)}</span>
               <button class="fx-action" data-fx-action="go-config"
@@ -991,7 +1238,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
            
            <table class="fx-table"><thead><tr><th>${this._esc(this._t("sourceTable"))}</th>
              <th>${this._esc(this._t("mode"))}</th><th>${this._esc(this._t("selectionState"))}</th></tr></thead>
-             <tbody>${srcRows}${fields}</tbody></table>
+             <tbody>${srcRows}${retainedRows}${fields}</tbody></table>
            <div class="fx-context">
              <button class="fx-action" data-fx-action="go-diagnostics"
                data-fx-concept-target="${this._esc(c.concept_id)}">${this._esc(this._t("diagnoseAction"))}</button>
@@ -1027,21 +1274,29 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       ${this._review&&pending?`<div class="fx-note">
         <strong>${this._esc(this._t("reviewChanges"))}</strong>
         <ul>${[...this._pending.values()].map(change=>`<li>${this._esc(change.concept_id)} ·
-          ${this._esc(change.source_kind)} · ${this._esc(change.selected?this._t("selectionState"):this._t("cancel"))}
-          · ${this._esc(change.source_kind==="entity"?change.field_id:change.source_id)}
+          ${this._esc(change.source_kind)} · ${this._esc(change.selected?this._t("selectionState"):change.source_kind==="surface"?this._t("removeSurface"):this._t("cancel"))}
+          · ${this._esc(change.source_kind==="entity"?change.surface_id+"."+change.field_id:change.source_kind==="surface"?change.source_id+" · "+change.instance_id:change.source_id)}
           ${change.device_filter_mode==="all_matching"?" · ALL":""}</li>`).join("")}</ul>
         <p class="fx-muted">${this._esc(this._t("saveNote"))}</p>
       </div>`:""}
     </article>`;
   }
   _diagnostics(){
-    const data=this._moduleData,partial=this._isModulePartial(data);
+    const data=this._moduleData,partial=!!data&&this._isModulePartial(data),capture=this._data?.inventory?.status;
+    const scopedCaptureGaps=data?.module_capture_gaps||[];
     return `<article class="fx-card">
       <div class="fx-context"><h3>${this._esc(this._t("diagnosticsTitle"))}</h3>
         <div class="fx-toolbar">${this._modulePicker()}
-          ${this._button(this._t(partial?"exportPartial":"exportComplete"),"export-module",true)}</div></div>
+          ${this._button(this._t(partial?"exportPartial":"exportComplete"),"export-module",true,!data||this._exporting)}</div></div>
+      ${capture!=="COMPLETE_TECHNICAL"?`<div class="fx-row"><p class="fx-muted">${this._esc(this._t(capture==="PARTIAL_HOLD"?"summaryPartial":"summaryNoScan"))}</p>${this._scanAction()}</div>`:""}
       ${partial?`<div class="fx-note">${this._esc(this._t("partialInfo"))}
         <span class="fx-muted">${this._esc(data?.status||this._t("summaryNoScan"))}</span></div>`:""}
+      ${scopedCaptureGaps.length?`<div class="fx-note">
+        <strong>${this._esc(this._t("scopedCaptureGap"))}</strong>
+        <p>${this._esc(data.module_capture_gaps.map(kind=>this._t({
+          framework_resources:"framework",services:"serviceCatalog"
+        }[kind]||"sourceIssue")).join(" · "))}</p>
+        ${capture==="COMPLETE_TECHNICAL"?this._scanAction():""}</div>`:""}
       ${data?.evidence_alignment?.status==="HANDOFF_REVISION_MISMATCH"?
         `<div class="fx-note">${this._esc(this._t("handoffRevisionIssue"))}</div>`:
         data?.evidence_alignment?.status==="SNAPSHOT_AND_LIVE_NOT_CORRELATED"?
@@ -1056,7 +1311,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
   _draw(){
     if(!this.shadowRoot)return;
     const items=FX_TABS.map(id=>({id,label:this._t(id)}));
-    const shell=rhiUxDomainShell({product:"Robotix",domain:"Foundation · Engineering",
+    const shell=rhiUxDomainShell({compact:false,domain:"Foundation",
       modules:[{id:"foundation",label:"Foundation",items}],
       activeModule:"foundation",activeItem:this._tab});
     const title=this._t(this._tab==="overview"?"overviewTitle":this._tab+"Title");
@@ -1082,23 +1337,23 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       <div class="rhi-ux-root fx-root">${shell}${hero}<main class="fx-content">
       <div class="fx-context"><span class="fx-muted">${this._esc(this._t("foundation"))}
         · ${this._esc(this._t("technicalInterface"))}</span>
-        ${this._button(this._t("refresh"),"refresh")}</div>
+        ${this._button(this._t("refresh"),"refresh",false,this._loading||this._saving||this._scanning)}</div>
       ${this._notice?`<div role="status" class="fx-note">${this._esc(this._notice)}</div>`:""}
       ${this._pendingModuleSwitch?`<div class="fx-note"><p>${this._esc(this._t("switchWarning"))}</p>
         <div class="fx-toolbar">${this._button(this._t("stay"),"stay-module")}
           ${this._button(this._t("discard"),"discard-and-switch")}
           ${this._button(this._t("reviewChanges"),"review-switch",true)}</div></div>`:""}
-      ${page}</main></div>`;
+      ${page}</main>${rhiUxTechnicalFooter({product:this._t("foundation"),uxVersion:FX_MODULE_VERSION,backendVersion:this._data?.foundation_version||"",issue:this._data?.foundation_version&&this._data.foundation_version!==FX_MODULE_VERSION?"Version mismatch":"",severity:"warning"})}</div>`;
     this.shadowRoot.querySelectorAll("[data-rhi-item]").forEach(el=>el.addEventListener("click",()=>{
       const next=el.getAttribute("data-rhi-item");
-      if(this._saving||!FX_TABS.includes(next)||next===this._tab)return;
+      if(this._saving||this._loading||!FX_TABS.includes(next)||next===this._tab)return;
       this._tab=next;
       if(next!=="overview"&&(!this._moduleData||this._moduleData.module_id!==this._module()?.domain_id||
         this._moduleValues!==(next==="diagnostics")))this._fetchModule(next==="diagnostics");
       else this._draw();
     }));
     const activate=(domain,concept,tab)=>{
-      if(this._saving)return;
+      if(this._saving||this._loading)return;
       const target=domain||this._module()?.domain_id||"";
       if(target!==this._module()?.domain_id&&this._pending.size){
         this._pendingModuleSwitch={module:target,concept,tab};this._draw();return;
@@ -1106,6 +1361,7 @@ class RhiFoundationEngineeringCard extends HTMLElement {
       if(target!==this._module()?.domain_id){
         this._selectedDomain=target;this._selectedConcept=concept||"";
         this._moduleData=null;this._moduleValues=null;this._moduleError=false;
+        this._choicePages.clear();this._choiceQueries.clear();
       }else if(concept)this._selectedConcept=concept;
       this._tab=tab;this._pendingModuleSwitch="";
       if(tab!=="overview"&&(!this._moduleData||this._moduleData.module_id!==target||
@@ -1165,8 +1421,25 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         this._draw();
       });
     });
+    this.shadowRoot.querySelectorAll("[data-fx-choice]").forEach(form=>{
+      const key=form.getAttribute("data-fx-choice"),target=this._choiceTarget(key);
+      const input=form.querySelector("[data-fx-choice-query]");
+      input?.addEventListener("input",()=>this._choiceQueries.set(key,input.value));
+      form.addEventListener("submit",event=>{
+        event.preventDefault();this._fetchChoicePage(target,input?.value||"",0);
+      });
+      form.querySelectorAll("[data-fx-choice-nav]").forEach(button=>button.addEventListener("click",()=>{
+        const info=this._choiceRow(target)?.pagination;
+        if(!info)return;
+        const direction=button.getAttribute("data-fx-choice-nav");
+        const query=input?.value||"";
+        if(query.trim()!==info.query){this._fetchChoicePage(target,query,0);return;}
+        const offset=direction==="next"?info.offset+info.limit:Math.max(0,info.offset-50);
+        this._fetchChoicePage(target,info.query,offset);
+      }));
+    });
     this.shadowRoot.querySelectorAll("[data-fx-integration]").forEach(el=>{
-      if(el.tagName?.toLowerCase()!=="input")return;
+      if(el.tagName?.toLowerCase()!=="input"||el.hasAttribute("data-fx-device")||el.hasAttribute("data-fx-retained-device"))return;
       el.addEventListener("change",event=>{
         const concept_id=event.target.getAttribute("data-fx-concept"),
           source_id=event.target.getAttribute("data-fx-integration"),
@@ -1194,18 +1467,34 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         selected_device_ids:pending?.selected_device_ids||
           old?.device_selection?.selected_device_ids||[]});
     }));
-    this.shadowRoot.querySelectorAll("[data-fx-device]").forEach(el=>el.addEventListener("change",event=>{
+    this.shadowRoot.querySelectorAll("[data-fx-device],[data-fx-retained-device]").forEach(el=>el.addEventListener("change",event=>{
       const concept_id=event.target.getAttribute("data-fx-concept"),
         source_id=event.target.getAttribute("data-fx-integration"),
         key=[concept_id,"integration",source_id].join("|");
       const concept=this._moduleData?.concepts?.find(x=>x.concept_id===concept_id);
       const old=concept?.selected_integrations?.find(x=>x.integration_domain===source_id);
       const pending=this._pending.get(key);
-      const ids=new Set(pending?.selected_device_ids||old?.device_selection?.selected_device_ids||[]);
-      if(event.target.checked)ids.add(event.target.getAttribute("data-fx-device"));
-      else ids.delete(event.target.getAttribute("data-fx-device"));
+      const ids=new Set((pending?.selected_device_ids||old?.device_selection?.selected_device_ids||[])
+        .filter(id=>id!=="__all_matching__"));
+      const retained=event.target.getAttribute("data-fx-retained-device");
+      const device_id=retained||event.target.getAttribute("data-fx-device");
+      if(event.target.checked){if(retained)return;ids.add(device_id);}
+      else ids.delete(device_id);
       this._stage({concept_id,source_kind:"integration",source_id,selected:true,
         device_filter_mode:"specific_devices",selected_device_ids:[...ids]});
+    }));
+    this.shadowRoot.querySelectorAll("[data-fx-retained-surface]").forEach(el=>el.addEventListener("change",event=>{
+      const concept_id=event.target.getAttribute("data-fx-concept"),
+        surface_id=event.target.getAttribute("data-fx-retained-surface"),
+        instance_id=event.target.getAttribute("data-fx-instance");
+      const concept=this._moduleData?.concepts?.find(x=>x.concept_id===concept_id);
+      const instance=concept?.selected_surfaces?.find(x=>x.surface_id===surface_id&&x.instance_id===instance_id);
+      if(!instance||this._saving)return;
+      const change={concept_id,source_kind:"surface",source_id:surface_id,instance_id,
+        surface_fingerprint:instance.surface_fingerprint??null,selected:false};
+      if(event.target.checked){
+        this._pending.delete(this._changeKey(change));this._review=false;this._confirmAll=false;this._draw();
+      }else this._stage(change);
     }));
     this.shadowRoot.querySelectorAll("[data-fx-field]").forEach(el=>el.addEventListener("change",event=>{
       const concept_id=event.target.getAttribute("data-fx-concept"),
@@ -1213,12 +1502,17 @@ class RhiFoundationEngineeringCard extends HTMLElement {
         field_id=event.target.getAttribute("data-fx-field"),
         key=[concept_id,"entity",surface_id+"."+field_id].join("|");
       const concept=this._moduleData?.concepts?.find(x=>x.concept_id===concept_id);
-      const old=concept?.selected_surfaces?.find(x=>x.surface_id===surface_id)
-        ?.fields?.find(x=>x.field_id===field_id)?.source_identity?.current_entity_id;
-      const previous=this._pending.get(key);
-      const source_id=event.target.value||previous?.source_id||old;
+      const old=concept?.selected_surfaces?.find(x=>x.surface_id===surface_id&&x.instance_id==="singleton")
+        ?.fields?.find(x=>x.field_id===field_id)?.source_identity;
+      const value=event.target.value;
+      if(value==="__retained_missing__")return;
+      const nativeField=this._choiceRow({concept_id,kind:"entity",surface_id,field_id});
+      const choice=value?nativeField?.candidates?.find(x=>x.id===value):null;
+      if(value&&!choice)return;
+      const source_id=value||old?.current_entity_id;
+      const registry_id=value?choice?.entity_registry_id:old?.entity_registry_id;
       if(source_id)this._stage({concept_id,source_kind:"entity",source_id,surface_id,field_id,
-        selected:Boolean(event.target.value)});
+        selected:Boolean(value),...(registry_id?{source_registry_id:registry_id}:{})});
       else if(!this._saving){this._pending.delete(key);this._review=false;this._confirmAll=false;this._draw();}
     }));
     this.shadowRoot.querySelector("[data-fx-confirm-all]")?.addEventListener("change",

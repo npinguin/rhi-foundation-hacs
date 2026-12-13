@@ -75,6 +75,11 @@ async def async_get_config_entry_diagnostics(
             "config_entry_version": entry.version,
         },
         "health": deepcopy(runtime.get("runtime_health", {})),
+        "performance": {
+            "setup_seconds": deepcopy(runtime.get("setup_seconds", {})),
+            "last_structural_refresh": deepcopy(runtime.get("last_structural_refresh_timing")),
+            "basis": "elapsed wall time; nested phases overlap; no exclusive CPU or end-to-end UI claim",
+        },
         "supervision": {
             "system": live_system_supervision,
             "domains": live_domain_statuses,

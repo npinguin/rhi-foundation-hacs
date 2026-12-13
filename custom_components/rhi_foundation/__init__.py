@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from time import perf_counter
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -94,6 +95,7 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up a single configuration-time-active Foundation instance."""
+    started = perf_counter()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {
         "snapshot": {},
         "pending_structural_refresh_reasons": set(),
@@ -308,13 +310,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             _handle_refresh_service,
         )
 
+    timings = {"registration": perf_counter() - started}
+    phase = perf_counter()
     await _refresh("setup")
+    timings["initial_structural_refresh"] = perf_counter() - phase
+    phase = perf_counter()
     async_register_engineering_ws(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    timings["platform_forward"] = perf_counter() - phase
     if getattr(hass, "http", None) is not None:
+        phase = perf_counter()
         await async_register_frontend(hass)
         async_setup_frontend_lifecycle(hass, entry)
+        timings["optional_frontend"] = perf_counter() - phase
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    timings["entry_setup"] = perf_counter() - started
+    data["setup_seconds"] = timings
     return True
 
 

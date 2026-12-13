@@ -117,6 +117,7 @@
       "invalid_domain": "Choose a valid published RHI domain.",
       "select_instance": "Choose a configured logical device.",
       "minimum_not_satisfied": "The selected measurements do not yet form a valid minimum configuration. Complete one of the required combinations, or go back and leave this concept unconfigured.",
+      "remove_instance_required": "To remove the last mapping, go back and use Remove configured instance. Other instances are preserved.",
       "entity_unavailable": "The selected Home Assistant entity can no longer be resolved. Review this mapping and choose an available compatible source.",
       "surface_identity_changed": "The published logical-device type or cardinality changed. Go back and explicitly remove the old mapping before adding a new one."
     }
@@ -287,6 +288,7 @@
       "foundation_settings_cannot_be_removed": "Foundation technical settings can be changed but not removed as a domain.",
       "select_instance": "Choose a configured logical device.",
       "minimum_not_satisfied": "The selected measurements do not yet form a valid minimum configuration. Complete one of the required combinations, or go back and leave this concept unconfigured.",
+      "remove_instance_required": "To remove the last mapping, go back and use Remove configured instance. Other instances are preserved.",
       "entity_unavailable": "The selected Home Assistant entity can no longer be resolved. Review this mapping and choose an available compatible source.",
       "confirm_capture": "Confirm the read-only scan before continuing.",
       "surface_identity_changed": "The published logical-device type or cardinality changed. Go back and explicitly remove the old mapping before adding a new one."

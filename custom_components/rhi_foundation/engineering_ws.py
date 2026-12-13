@@ -9,7 +9,7 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
-from .engineering_view import current_engineering_view, current_module_evidence
+from .engineering_view import current_engineering_view, current_module_evidence, current_module_choice_page
 
 _COMMAND = "rhi_foundation/engineering"
 _REGISTERED_KEY = "rhi_foundation_engineering_ws_registered"
@@ -27,6 +27,21 @@ _REGISTERED_KEY = "rhi_foundation_engineering_ws_registered"
     vol.Optional("module_export", default=""): vol.All(str, vol.Length(min=0, max=96)),
     vol.Optional("module_values", default=False): bool,
     vol.Optional("module_choices", default=False): bool,
+    vol.Optional("module_full_export", default=False): bool,
+    vol.Optional("choice_page"): vol.Schema({
+        vol.Required("module_id"): vol.All(str, vol.Length(min=1, max=96)),
+        vol.Required("concept_id"): vol.All(str, vol.Length(min=1, max=96)),
+        vol.Required("kind"): vol.In(("device", "entity")),
+        vol.Required("expected_revision"): vol.All(int, vol.Range(min=0)),
+        vol.Optional("source_id"): vol.All(str, vol.Length(min=1, max=96)),
+        vol.Optional("surface_id"): vol.All(str, vol.Length(min=1, max=96)),
+        vol.Optional("field_id"): vol.All(str, vol.Length(min=1, max=96)),
+        vol.Optional("query", default=""): vol.All(str, vol.Length(max=96)),
+        vol.Optional("offset", default=0): vol.All(int, vol.Range(min=0, max=50000)),
+        vol.Optional("limit", default=50): vol.All(int, vol.Range(min=1, max=100)),
+        vol.Optional("retained_ids", default=[]): vol.All(
+            [vol.All(str, vol.Length(min=1, max=256))], vol.Length(max=200)),
+    }),
     vol.Optional("save_module"): vol.Schema({
         vol.Required("module_id"): vol.All(str, vol.Length(min=1, max=96)),
         vol.Required("expected_revision"): vol.All(vol.Coerce(int), vol.Range(min=0)),
@@ -45,6 +60,16 @@ async def websocket_engineering(hass: HomeAssistant, connection, msg) -> None:
         connection.send_error(msg["id"], "not_loaded", "Foundation is not loaded")
         return
     try:
+        if msg.get("module_full_export") and (not msg.get("module_export") or msg.get("module_choices")
+                or msg.get("choice_page") is not None or msg.get("save_module") is not None):
+            raise ValueError("conflicting_engineering_request")
+        if msg.get("choice_page") is not None:
+            if msg.get("save_module") is not None or msg.get("module_export"):
+                raise ValueError("conflicting_engineering_request")
+            page = msg["choice_page"]
+            connection.send_result(msg["id"], current_module_choice_page(
+                hass, entries[0], page["module_id"], page))
+            return
         if msg.get("save_module") is not None:
             from .config_flow import apply_engineering_selection
             payload = msg["save_module"]
@@ -59,7 +84,8 @@ async def websocket_engineering(hass: HomeAssistant, connection, msg) -> None:
         response = (
             current_module_evidence(hass, entries[0], module_id,
                 include_values=msg.get("module_values", False),
-                include_choices=msg.get("module_choices", False))
+                include_choices=msg.get("module_choices", False),
+                full_export=msg.get("module_full_export", False))
             if module_id else current_engineering_view(
                 hass, entries[0], kind=msg.get("kind", ""),
                 offset=msg.get("offset", 0), limit=msg.get("limit", 50),
