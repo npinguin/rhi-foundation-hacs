@@ -295,7 +295,7 @@ function rhiUxVisualSelect({ label = "", value = "", options = [], placeholder =
   const current=String(value ?? ""); const first=placeholder ? `<option value="" ${current ? "" : "selected"} disabled>${rhiUxEscape(placeholder)}</option>` : ""; const rows=options.map(row=>typeof row==="object" ? row : {value:row,label:row}).map(row=>`<option value="${rhiUxEscape(row.value)}" ${String(row.value)===current ? "selected" : ""}>${rhiUxEscape(row.label ?? row.value)}</option>`).join(""); return `<label><span>${rhiUxEscape(label)}</span><select ${rhiUxEscape(attribute)}="1" ${disabled ? "disabled" : ""}>${first}${rows}</select></label>`;
 }
 
-const FX_MODULE_VERSION="1.8.69";
+const FX_MODULE_VERSION="1.8.70";
 /* Robotix Foundation engineering card.
  * Presentation only: no discovery, configuration writes or device commands.
  * Canonical RHI UX Core supplies the shell, Hero and shared visual grammar.

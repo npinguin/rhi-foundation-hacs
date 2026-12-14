@@ -120,13 +120,23 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     }
     data = hass.data[DOMAIN][entry.entry_id]
 
+    def _entry_is_current() -> bool:
+        return (not hass.is_stopping and not data.get("structural_refresh_shutdown")
+                and hass.data.get(DOMAIN, {}).get(entry.entry_id) is data)
+
     async def _refresh(reason: str) -> None:
+        if not _entry_is_current():
+            return
         await async_refresh_snapshot(hass, entry, reason=reason)
-        async_dispatcher_send(hass, FOUNDATION_DISPATCH_SIGNAL, entry.entry_id)
+        if _entry_is_current():
+            async_dispatcher_send(hass, FOUNDATION_DISPATCH_SIGNAL, entry.entry_id)
 
     async def _refresh_supervision(reason: str) -> None:
+        if not _entry_is_current():
+            return
         await async_refresh_supervision_snapshot(hass, entry, reason=reason)
-        async_dispatcher_send(hass, FOUNDATION_DISPATCH_SIGNAL, entry.entry_id)
+        if _entry_is_current():
+            async_dispatcher_send(hass, FOUNDATION_DISPATCH_SIGNAL, entry.entry_id)
 
     def _combined_reason(reasons: set[str]) -> str:
         ordered = sorted(reasons)
@@ -310,6 +320,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             _handle_refresh_service,
         )
 
+    # Listen before the first asynchronous build so a concurrent Save can
+    # supersede it and enqueue reconciliation through the existing lifecycle.
+    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+
     timings = {"registration": perf_counter() - started}
     phase = perf_counter()
     await _refresh("setup")
@@ -323,7 +337,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await async_register_frontend(hass)
         async_setup_frontend_lifecycle(hass, entry)
         timings["optional_frontend"] = perf_counter() - phase
-    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     timings["entry_setup"] = perf_counter() - started
     data["setup_seconds"] = timings
     return True
@@ -333,7 +346,9 @@ async def _async_update_listener(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> None:
     """Apply config/options changes in place; Foundation has no dynamic platform set."""
-    data = hass.data.get(DOMAIN, {}).get(entry.entry_id, {})
+    data = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if data is None or hass.is_stopping or data.get("structural_refresh_shutdown"):
+        return
     request_refresh = data.get("request_structural_refresh")
     if callable(request_refresh):
         request_refresh("config_entry_updated")
@@ -368,8 +383,12 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             hass.services.async_remove(DOMAIN, FOUNDATION_SITE_EXPORT_SERVICE)
         hass.data.pop(SITE_INVENTORY_EXPORT_CACHE, None)
     else:
-        # A failed unload retains the loaded entry and its existing listeners.
-        data["structural_refresh_shutdown"] = False
+        # Reconcile current truth after a failed unload: cancellation may have
+        # discarded pending structural events while the entry remained loaded.
+        data["structural_refresh_shutdown"] = hass.is_stopping
+        request_refresh = data.get("request_structural_refresh")
+        if not hass.is_stopping and callable(request_refresh):
+            request_refresh("platform_unload_failed")
     return unloaded
 
 
