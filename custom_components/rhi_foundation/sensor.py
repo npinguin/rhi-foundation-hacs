@@ -304,13 +304,16 @@ class FoundationVisualAssetRegistrySensor(FoundationBaseSensor):
     _attr_unique_id = "visual_asset_registry"
     _attr_entity_category = None
 
-    @property
-    def native_value(self) -> int:
-        return int(visual_asset_registry_snapshot(self.hass).get("entry_count", 0))
+    # Live UX consumers need the full catalog, but artwork references are not
+    # historical operating measurements. Keep all other attributes recordable.
+    _unrecorded_attributes = frozenset({"entries"})
 
-    @property
-    def extra_state_attributes(self) -> dict[str, Any]:
-        return visual_asset_registry_snapshot(self.hass)
+    @callback
+    def _async_write_ha_state(self) -> None:
+        snapshot = visual_asset_registry_snapshot(self.hass)
+        self._attr_native_value = snapshot["entry_count"]
+        self._attr_extra_state_attributes = snapshot
+        super()._async_write_ha_state()
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
@@ -332,15 +335,14 @@ class FoundationPublicationInventorySensor(FoundationBaseSensor):
     _attr_unique_id = "publication_inventory"
     _attr_entity_registry_enabled_default = False
 
-    @property
-    def native_value(self):
+    @callback
+    def _async_write_ha_state(self) -> None:
         from .publication_inventory import publication_inventory_summary
-        return len(publication_inventory_summary(self.hass)["domains"])
 
-    @property
-    def extra_state_attributes(self):
-        from .publication_inventory import publication_inventory_summary
-        return publication_inventory_summary(self.hass)
+        summary = publication_inventory_summary(self.hass)
+        self._attr_native_value = len(summary["domains"])
+        self._attr_extra_state_attributes = summary
+        super()._async_write_ha_state()
 
     async def async_added_to_hass(self):
         await super().async_added_to_hass()

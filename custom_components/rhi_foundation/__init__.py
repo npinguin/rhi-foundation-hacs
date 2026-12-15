@@ -32,7 +32,7 @@ from .const import (
 )
 from .runtime import async_refresh_snapshot, async_refresh_supervision_snapshot, remove_published_inputs
 from .discovery.site_inventory_export import (
-    build_site_inventory, capture_native_site, site_inventory_page,
+    async_capture_site_inventory, site_inventory_page,
 )
 from .wizard_state import canonicalize_multi_mapping_shape
 from .engineering_ws import async_register_engineering_ws
@@ -134,9 +134,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     async def _refresh_supervision(reason: str) -> None:
         if not _entry_is_current():
             return
+        # Supervision observations are exposed through native diagnostics and
+        # live provider reads; none of the structural sensors change.
         await async_refresh_supervision_snapshot(hass, entry, reason=reason)
-        if _entry_is_current():
-            async_dispatcher_send(hass, FOUNDATION_DISPATCH_SIGNAL, entry.entry_id)
 
     def _combined_reason(reasons: set[str]) -> str:
         ordered = sorted(reasons)
@@ -280,12 +280,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         actor = await hass.auth.async_get_user(actor_id) if actor_id else None
         if actor is None or not actor.is_admin:
             raise PermissionError("Foundation site export requires an authenticated HA administrator")
-        cache_key = SITE_INVENTORY_EXPORT_CACHE
+        if not _entry_is_current():
+            raise ValueError("site_inventory_entry_unavailable")
         refresh = bool(call.data.get("refresh", False))
-        cache = hass.data.get(cache_key)
+        cache = hass.data.get(SITE_INVENTORY_EXPORT_CACHE)
         if refresh:
-            export = build_site_inventory(capture_native_site(hass))
-            hass.data[cache_key] = export
+            export = await async_capture_site_inventory(hass, entry.entry_id)
         elif not isinstance(cache, dict):
             raise ValueError("site_inventory_not_captured_call_refresh_true_first")
         else:

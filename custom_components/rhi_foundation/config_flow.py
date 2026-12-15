@@ -31,7 +31,7 @@ from .wizard import (
 )
 from .wizard_candidates import entity_source_selection
 from .wizard_state import concept_target_id
-from .discovery.site_inventory_export import build_site_inventory, capture_native_site
+from .discovery.site_inventory_export import async_capture_site_inventory
 from .const import SITE_INVENTORY_EXPORT_CACHE
 
 FOUNDATION_SETTINGS = "__foundation_settings__"
@@ -99,8 +99,12 @@ class RhiFoundationOptionsFlow(FoundationWizardMixin, config_entries.OptionsFlow
                     data_schema=vol.Schema({vol.Required("confirm_capture", default=False): bool}),
                     errors={"base": "confirm_capture"},
                 )
-            export = build_site_inventory(capture_native_site(self.hass))
-            self.hass.data[SITE_INVENTORY_EXPORT_CACHE] = export
+            try:
+                await async_capture_site_inventory(self.hass, self.config_entry.entry_id)
+            except ValueError as exc:
+                if str(exc) != "site_inventory_entry_unavailable":
+                    raise
+                return self.async_abort(reason="site_discovery_missing")
             return await self.async_step_site_discovery_result()
         return self.async_show_form(
             step_id="site_discovery",
